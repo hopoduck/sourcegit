@@ -131,20 +131,30 @@ namespace SourceGit.Views
             e.Handled = true;
         }
 
+        private void OnPinnedBranchTreeSelectionChanged(object _1, RoutedEventArgs _2)
+        {
+            LocalBranchTree.UnselectAll();
+            RemoteBranchTree.UnselectAll();
+            TagsList.UnselectAll();
+        }
+
         private void OnLocalBranchTreeSelectionChanged(object _1, RoutedEventArgs _2)
         {
+            PinnedBranchTree.UnselectAll();
             RemoteBranchTree.UnselectAll();
             TagsList.UnselectAll();
         }
 
         private void OnRemoteBranchTreeSelectionChanged(object _1, RoutedEventArgs _2)
         {
+            PinnedBranchTree.UnselectAll();
             LocalBranchTree.UnselectAll();
             TagsList.UnselectAll();
         }
 
         private void OnTagsSelectionChanged(object _1, RoutedEventArgs _2)
         {
+            PinnedBranchTree.UnselectAll();
             LocalBranchTree.UnselectAll();
             RemoteBranchTree.UnselectAll();
         }
@@ -254,10 +264,11 @@ namespace SourceGit.Views
             if (DataContext is not ViewModels.Repository { UIStates: { } } vm)
                 return;
 
-            // Submodule and worktree groups (header included) are hidden while empty.
+            // Pinned, submodule and worktree groups (header included) are hidden while empty.
+            var hasPinned = vm.HasPinnedBranches;
             var hasSubmodules = vm.Submodules is { Count: > 0 };
             var hasWorktrees = vm.Worktrees is { Count: > 0 };
-            var visibleHeaders = 3 + (hasSubmodules ? 1 : 0) + (hasWorktrees ? 1 : 0);
+            var visibleHeaders = 3 + (hasPinned ? 1 : 0) + (hasSubmodules ? 1 : 0) + (hasWorktrees ? 1 : 0);
 
             var leftHeight = LeftSidebarGroups.Bounds.Height - SidebarHeaderHeight * visibleHeaders - 4;
             if (leftHeight <= 0)
@@ -267,12 +278,35 @@ namespace SourceGit.Views
             var showWorktrees = vm.IsWorktreeGroupExpanded && hasWorktrees;
             var localBranchRows = vm.IsLocalBranchGroupExpanded ? LocalBranchTree.Rows.Count : 0;
             var remoteBranchRows = vm.IsRemoteGroupExpanded ? RemoteBranchTree.Rows.Count : 0;
+            var showPinned = hasPinned && vm.IsPinnedBranchGroupExpanded;
             var desiredBranches = (localBranchRows + remoteBranchRows) * SidebarRowHeight;
+            var desiredPinned = showPinned ? SidebarRowHeight * PinnedBranchTree.Rows.Count : 0;
             var desiredTag = vm.IsTagGroupExpanded ? SidebarRowHeight * TagsList.Rows : 0;
             var desiredSubmodule = showSubmodules ? SidebarRowHeight * SubmoduleList.Rows : 0;
             var desiredWorktree = showWorktrees ? SidebarRowHeight * vm.Worktrees.Count : 0;
-            var desiredOthers = desiredTag + desiredSubmodule + desiredWorktree;
+            var desiredOthers = desiredPinned + desiredTag + desiredSubmodule + desiredWorktree;
             var hasOverflow = (desiredBranches + desiredOthers > leftHeight);
+
+            if (showPinned)
+            {
+                var height = desiredPinned;
+                if (hasOverflow)
+                {
+                    var test = leftHeight - desiredBranches - desiredTag - desiredSubmodule - desiredWorktree;
+                    if (test < 0)
+                        height = Math.Min(120, height);
+                    else
+                        height = Math.Min(desiredPinned, Math.Max(120, test));
+                }
+
+                leftHeight -= height;
+                PinnedBranchTree.Height = height;
+                hasOverflow = (desiredBranches + desiredTag + desiredSubmodule + desiredWorktree) > leftHeight;
+            }
+            else
+            {
+                PinnedBranchTree.Height = 0;
+            }
 
             if (showWorktrees)
             {

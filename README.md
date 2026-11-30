@@ -1,11 +1,11 @@
 # SourceGit - Opensource Git GUI client.
 
 > [!IMPORTANT]
-> This repository is an **unofficial personal fork** of [sourcegit-scm/sourcegit](https://github.com/sourcegit-scm/sourcegit) with UI changes (denser layout, reorganized toolbar, restyled commit graph). It is not affiliated with or supported by the upstream project.
+> This repository is an **unofficial personal fork** of [sourcegit-org/sourcegit](https://github.com/sourcegit-org/sourcegit) with UI changes (denser layout, reorganized toolbar, restyled commit graph). It is not affiliated with or supported by the upstream project.
 >
 > * Fork builds (Windows x64 only) are published at [hopoduck/sourcegit/releases](https://github.com/hopoduck/sourcegit/releases).
 > * The screenshots and the badges below show this fork. The rest is the upstream README; its download links and package repositories refer to the official builds.
-> * Licensed under the same [MIT License](LICENSE) as upstream. The original copyright belongs to sourcegit-scm.
+> * Licensed under the same [MIT License](LICENSE) as upstream. The original copyright belongs to sourcegit-org.
 
 [![license](https://img.shields.io/github/license/hopoduck/sourcegit.svg)](LICENSE)
 [![latest](https://img.shields.io/github/v/release/hopoduck/sourcegit.svg)](https://github.com/hopoduck/sourcegit/releases/latest)
@@ -23,7 +23,7 @@
 
 * Custom
 
-  You can find custom themes from [sourcegit-theme](https://github.com/sourcegit-scm/sourcegit-theme.git). And welcome to share your own themes.
+  You can find custom themes from [sourcegit-theme](https://github.com/sourcegit-org/sourcegit-theme.git). And welcome to share your own themes.
 
 ## Highlights
 
@@ -73,7 +73,7 @@
 
 **To use this tool, you need to install Git(>=2.25.1) first.**
 
-You can download the latest stable from [Releases](https://github.com/sourcegit-scm/sourcegit/releases/latest) or download workflow artifacts from [GitHub Actions](https://github.com/sourcegit-scm/sourcegit/actions) to try this app based on latest commits.
+You can download the latest stable from [Releases](https://github.com/sourcegit-org/sourcegit/releases/latest) or download workflow artifacts from [GitHub Actions](https://github.com/sourcegit-org/sourcegit/actions) to try this app based on latest commits.
 
 This software creates a folder, which is platform-dependent, to store user settings, downloaded avatars and crash logs.
 
@@ -95,7 +95,7 @@ For **Windows** users:
   scoop bucket add extras
   scoop install sourcegit
   ```
-* Pre-built binaries can be found in [Releases](https://github.com/sourcegit-scm/sourcegit/releases/latest)
+* Pre-built binaries can be found in [Releases](https://github.com/sourcegit-org/sourcegit/releases/latest)
 
 > [!NOTE]
 > `git-flow` is no longer shipped with **Git for Windows** since `2.51.1`. You can use it by following these steps:
@@ -281,11 +281,11 @@ dotnet run --project src/SourceGit.csproj
 
 Thanks to all the people who contribute.
 
-[![Contributors](https://contrib.rocks/image?repo=sourcegit-scm/sourcegit&columns=20)](https://github.com/sourcegit-scm/sourcegit/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=sourcegit-org/sourcegit&columns=20)](https://github.com/sourcegit-org/sourcegit/graphs/contributors)
 
 ## Translation Status
 
-You can find the current translation status in [TRANSLATION.md](https://github.com/sourcegit-scm/sourcegit/blob/develop/TRANSLATION.md)
+You can find the current translation status in [TRANSLATION.md](https://github.com/sourcegit-org/sourcegit/blob/develop/TRANSLATION.md)
 
 ### Translate Utility Script
 

@@ -535,9 +535,6 @@
   <Style Selector="Run.body">
     <Setter Property="FontSize" Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static v:CommitMessagePresenter.IncreaseBodySize}}"/>
   </Style>
-  <Style Selector="Run.message_gap">
-    <Setter Property="FontSize" Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static v:CommitMessagePresenter.IncreaseGapSize}}"/>
-  </Style>
   <Style Selector="Run.issue_link">
     <Setter Property="Foreground" Value="{DynamicResource Brush.Link}"/>
   </Style>

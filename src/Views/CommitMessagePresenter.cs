@@ -19,8 +19,6 @@ namespace SourceGit.Views
             new(v => v + 4.0);
         public static readonly FuncValueConverter<double, double> IncreaseBodySize =
             new(v => v + 1.0);
-        public static readonly FuncValueConverter<double, double> IncreaseGapSize =
-            new(v => v + 9.0);
 
         public static readonly DirectProperty<CommitMessagePresenter, Models.CommitFullMessage> FullMessageProperty =
             AvaloniaProperty.RegisterDirect<CommitMessagePresenter, Models.CommitFullMessage>(
@@ -96,24 +94,6 @@ namespace SourceGit.Views
             {
                 AddRuns(target, message, start, subjectEnd - start, subjectEnd, cls);
                 AddRuns(target, message, subjectEnd, end - subjectEnd, subjectEnd, cls);
-                return;
-            }
-
-            var blankLine = subjectEnd + 1;
-            if (blankLine < message.Length &&
-                message[subjectEnd] == '\n' &&
-                message[blankLine] == '\n' &&
-                start <= blankLine && end > blankLine)
-            {
-                if (start < blankLine)
-                    AddRuns(target, message, start, blankLine - start, subjectEnd, cls);
-
-                var spacer = new Run("\u200B");
-                spacer.Classes.Add("message_gap");
-                target.Add(spacer);
-
-                if (blankLine + 1 < end)
-                    AddRuns(target, message, blankLine + 1, end - blankLine - 1, subjectEnd, cls);
                 return;
             }
 

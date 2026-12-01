@@ -76,6 +76,20 @@ The project uses the following third-party libraries or assets
 - **License**: SIL Open Font License, Version 1.1
 - **License Link**: https://github.com/JetBrains/JetBrainsMono/blob/v2.304/OFL.txt
 
+### Pretendard
+
+- **Source**: https://github.com/orioncactus/pretendard
+- **Version**: v1.3.9
+- **License**: SIL Open Font License, Version 1.1
+- **License Link**: https://github.com/orioncactus/pretendard/blob/v1.3.9/LICENSE
+
+### Jetendard
+
+- **Source**: https://github.com/kuskhan/jetendard
+- **Version**: v0.1.0
+- **License**: SIL Open Font License, Version 1.1
+- **License Link**: https://github.com/kuskhan/jetendard/blob/main/LICENSE
+
 ## Grammar Files
 
 ### haxe-TmLanguage

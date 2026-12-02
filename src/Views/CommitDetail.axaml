@@ -46,6 +46,17 @@
                 <Setter Property="MinHeight" Value="24"/>
                 <Setter Property="CornerRadius" Value="4"/>
               </Style>
+
+              <!-- No item fill: it would paint behind an expanded diff. Only the file row shows hover -->
+              <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="Transparent"/>
+              </Style>
+              <Style Selector="Grid.change_header">
+                <Setter Property="Background" Value="Transparent"/>
+              </Style>
+              <Style Selector="Grid.change_header:pointerover">
+                <Setter Property="Background" Value="{DynamicResource Brush.AccentHovered}"/>
+              </Style>
             </ListBox.Styles>
 
             <ListBox.ItemsPanel>
@@ -56,22 +67,32 @@
 
             <ListBox.ItemTemplate>
               <DataTemplate DataType="m:Change">
-                <Grid Background="Transparent" Height="24" ColumnDefinitions="36,*" ContextRequested="OnChangeContextRequested" DoubleTapped="OnChangeDoubleTapped">
-                  <ToolTip.Tip>
-                    <TextBlock TextWrapping="Wrap">
-                      <Run Text="{Binding Path, Mode=OneWay}"/>
-                      <Run Text=" • " Foreground="Gray"/>
-                      <Run Text="{Binding IndexDesc, Mode=OneWay}" Foreground="Gray"/>
-                    </TextBlock>
-                  </ToolTip.Tip>
+                <StackPanel Orientation="Vertical" DataContextChanged="OnChangeItemDataContextChanged">
+                  <Grid Classes="change_header" Height="24" ColumnDefinitions="36,*" ContextRequested="OnChangeContextRequested" Tapped="OnChangeTapped" DoubleTapped="OnChangeDoubleTapped">
+                    <ToolTip.Tip>
+                      <TextBlock TextWrapping="Wrap">
+                        <Run Text="{Binding Path, Mode=OneWay}"/>
+                        <Run Text=" • " Foreground="Gray"/>
+                        <Run Text="{Binding IndexDesc, Mode=OneWay}" Foreground="Gray"/>
+                      </TextBlock>
+                    </ToolTip.Tip>
 
-                  <v:ChangeStatusIcon Grid.Column="0"
-                                      Width="14" Height="14"
-                                      HorizontalAlignment="Left"
-                                      Margin="16,0,0,0"
-                                      Change="{Binding}"/>
-                  <TextBlock Grid.Column="1" Text="{Binding Path}" Margin="8,0" HorizontalAlignment="Stretch" TextTrimming="CharacterEllipsis"/>
-                </Grid>
+                    <ToggleButton Grid.Column="0"
+                                  Classes="tree_expander"
+                                  Margin="4,0,0,0"
+                                  Focusable="False"
+                                  IsHitTestVisible="False"/>
+                    <v:ChangeStatusIcon Grid.Column="0"
+                                        Width="14" Height="14"
+                                        HorizontalAlignment="Left"
+                                        Margin="16,0,0,0"
+                                        Change="{Binding}"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Path}" Margin="8,0" HorizontalAlignment="Stretch" TextTrimming="CharacterEllipsis"/>
+                  </Grid>
+
+                  <!-- Inline diff, created on the first expand -->
+                  <Border Margin="4,2,0,6" MaxHeight="1500" IsVisible="False"/>
+                </StackPanel>
               </DataTemplate>
             </ListBox.ItemTemplate>
           </ListBox>

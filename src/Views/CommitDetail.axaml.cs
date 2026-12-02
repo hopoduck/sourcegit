@@ -4,6 +4,7 @@ using System.IO;
 
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
@@ -348,6 +349,69 @@ namespace SourceGit.Views
             }
 
             e.Handled = true;
+        }
+
+        private void OnChangeTapped(object sender, TappedEventArgs e)
+        {
+            if (DataContext is not ViewModels.CommitDetail { Repository: { } repo, Commit: { } commit })
+                return;
+
+            if (sender is not Grid { DataContext: Models.Change change, Parent: StackPanel item } header)
+                return;
+
+            if (item.Children[1] is not Border diffHost)
+                return;
+
+            var expand = !diffHost.IsVisible;
+            if (expand && diffHost.Tag == null)
+            {
+                // Loaded only when expanded, so commits with many files stay cheap to show
+                var diff = new ViewModels.DiffContext(repo.FullPath, new Models.DiffOption(commit, change));
+                diffHost.Tag = diff;
+                diff.PropertyChanged += (_, ev) =>
+                {
+                    // The content arrives asynchronously; ignore it if the row was reused meanwhile
+                    if (ev.PropertyName == nameof(ViewModels.DiffContext.Content) && diffHost.Tag == diff)
+                        diffHost.Child = CreateInlineDiffView(diff);
+                };
+                diffHost.Child = CreateInlineDiffView(diff);
+            }
+
+            diffHost.IsVisible = expand;
+            if (header.Children[0] is ToggleButton expander)
+                expander.IsChecked = expand;
+        }
+
+        private static Control CreateInlineDiffView(ViewModels.DiffContext diff)
+        {
+            switch (diff.Content)
+            {
+                case null:
+                    return null;
+                case ViewModels.TextDiffContext text:
+                    // Inline diffs are always unified and without the toolbar, like Fork's commit page
+                    return new TextDiffView() { DataContext = text.IsSideBySide() ? text.SwitchMode() : text };
+                default:
+                    // Binary, image, LFS and submodule changes keep the full view that knows how to show them
+                    return new DiffView() { DataContext = diff };
+            }
+        }
+
+        private void OnChangeItemDataContextChanged(object sender, EventArgs e)
+        {
+            // A reused container must not keep the diff of the change it showed before
+            if (sender is not StackPanel item)
+                return;
+
+            if (item.Children[1] is Border diffHost)
+            {
+                diffHost.Tag = null;
+                diffHost.Child = null;
+                diffHost.IsVisible = false;
+            }
+
+            if (item.Children[0] is Grid { Children: [ToggleButton expander, ..] })
+                expander.IsChecked = false;
         }
 
         private void OnChangeContextRequested(object sender, ContextRequestedEventArgs e)

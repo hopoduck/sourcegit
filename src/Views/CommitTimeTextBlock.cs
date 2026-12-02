@@ -47,6 +47,18 @@ namespace SourceGit.Views
             set => SetAndRaise(DateTimeFormatProperty, ref _dateTimeFormat, value);
         }
 
+        public static readonly DirectProperty<CommitTimeTextBlock, bool> ShowTimeProperty =
+            AvaloniaProperty.RegisterDirect<CommitTimeTextBlock, bool>(
+                nameof(ShowTime),
+                static o => o.ShowTime,
+                static (o, v) => o.ShowTime = v);
+
+        public bool ShowTime
+        {
+            get => _showTime;
+            set => SetAndRaise(ShowTimeProperty, ref _showTime, value);
+        }
+
         public static readonly DirectProperty<CommitTimeTextBlock, ulong> TimestampProperty =
             AvaloniaProperty.RegisterDirect<CommitTimeTextBlock, ulong>(
                 nameof(Timestamp),
@@ -84,7 +96,7 @@ namespace SourceGit.Views
                     HorizontalAlignment = HorizontalAlignment.Center;
                 }
             }
-            else if (change.Property == DateTimeFormatProperty || change.Property == Use24HoursProperty)
+            else if (change.Property == DateTimeFormatProperty || change.Property == Use24HoursProperty || change.Property == ShowTimeProperty)
             {
                 if (ShowAsDateTime)
                     SetCurrentValue(TextProperty, GetDisplayText());
@@ -132,6 +144,9 @@ namespace SourceGit.Views
                 // Commit list only: date in the user's chosen format, time without seconds.
                 var time = DateTime.UnixEpoch.AddSeconds(timestamp).ToLocalTime();
                 var date = Models.DateTimeFormat.Format(time, true);
+                if (!ShowTime)
+                    return date;
+
                 var clock = time.ToString(Use24Hours ? "HH\\:mm" : "hh\\:mm tt", CultureInfo.CurrentCulture);
                 return $"{date} {clock}";
             }
@@ -180,6 +195,7 @@ namespace SourceGit.Views
 
         private bool _showAsDateTime = true;
         private bool _use24Hours = true;
+        private bool _showTime = true;
         private int _dateTimeFormat = 0;
         private ulong _timestamp = 0;
         private DispatcherTimer _refreshTimer = null;

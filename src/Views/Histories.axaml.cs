@@ -381,6 +381,18 @@ namespace SourceGit.Views
             set => SetAndRaise(IsDetailsPanelExpandedProperty, ref _isDetailsPanelExpanded, value);
         }
 
+        public static readonly DirectProperty<Histories, bool> ShowTimeInRowsProperty =
+            AvaloniaProperty.RegisterDirect<Histories, bool>(
+                nameof(ShowTimeInRows),
+                static o => o.ShowTimeInRows,
+                static (o, v) => o.ShowTimeInRows = v);
+
+        public bool ShowTimeInRows
+        {
+            get => _showTimeInRows;
+            set => SetAndRaise(ShowTimeInRowsProperty, ref _showTimeInRows, value);
+        }
+
         public Histories()
         {
             InitializeComponent();
@@ -477,7 +489,10 @@ namespace SourceGit.Views
             base.OnDataContextChanged(e);
 
             if (DataContext is ViewModels.Histories vm)
+            {
                 CommitListContainer.Columns[1].Width = new(vm.AuthorColumnWidth, DataGridLengthUnitType.Pixel);
+                UpdateCompactRows(vm, CommitListContainer.Bounds.Width);
+            }
         }
 
         private void OnCommitListHeaderPointerMoved(object sender, PointerEventArgs e)
@@ -485,7 +500,7 @@ namespace SourceGit.Views
             if (sender is not Border border)
                 return;
 
-            if (DataContext is not ViewModels.Histories { IsAuthorColumnVisible: true } vm)
+            if (DataContext is not ViewModels.Histories { IsAuthorColumnVisible: true, IsCompactRows: false } vm)
                 return;
 
             var pos = e.GetPosition(border);
@@ -798,6 +813,29 @@ namespace SourceGit.Views
                 Math.Abs(lastLayout.ClipWidth - clipWidth) > 0.01 ||
                 Math.Abs(lastLayout.RowHeight - rowHeight) > 0.01)
                 CommitGraph.Layout = new(startY, clipWidth, rowHeight);
+        }
+
+        private void OnCommitListSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (DataContext is ViewModels.Histories vm)
+                UpdateCompactRows(vm, e.NewSize.Width);
+        }
+
+        private void UpdateCompactRows(ViewModels.Histories vm, double width)
+        {
+            if (width <= 0)
+                return;
+
+            // Two thresholds so the scrollbar appearing or disappearing cannot toggle the mode back and forth
+            var compact = vm.IsCompactRows ? width < CompactRowsExitWidth : width < CompactRowsEnterWidth;
+            vm.IsCompactRows = compact;
+
+            var dateOnly = ShowTimeInRows ? width < DateOnlyRowsEnterWidth : width < DateOnlyRowsExitWidth;
+            ShowTimeInRows = !dateOnly;
+
+            var rowHeight = compact ? 40 : 22;
+            if (Math.Abs(CommitListContainer.RowHeight - rowHeight) > 0.01)
+                CommitListContainer.RowHeight = rowHeight;
         }
 
         private void OnScrollToTopPointerPressed(object sender, PointerPressedEventArgs e)
@@ -2000,6 +2038,11 @@ namespace SourceGit.Views
                 await this.ShowDialogAsync(new ViewModels.InteractiveRebase(repo, on, prefill));
         }
 
+        private const double CompactRowsEnterWidth = 640;
+        private const double CompactRowsExitWidth = 680;
+        private const double DateOnlyRowsEnterWidth = 400;
+        private const double DateOnlyRowsExitWidth = 430;
+
         private Models.Branch _currentBranch = null;
         private Models.Bisect _bisect = null;
         private bool _hasSingleRemote = false;
@@ -2007,6 +2050,7 @@ namespace SourceGit.Views
         private List<ViewModels.Worktree> _worktrees = null;
         private bool _isScrollToTopVisible = false;
         private bool _isDetailsPanelExpanded = true;
+        private bool _showTimeInRows = true;
         private bool _resizingAuthorColumn = false;
         private Cursor _resizingCursor = new(StandardCursorType.SizeWestEast);
     }

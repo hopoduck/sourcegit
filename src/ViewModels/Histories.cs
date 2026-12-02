@@ -55,6 +55,12 @@ namespace SourceGit.ViewModels
             get => !_repo.UIStates.FocusOnCurrentBranch;
         }
 
+        public bool IsCompactRows
+        {
+            get => _isCompactRows;
+            set => SetProperty(ref _isCompactRows, value);
+        }
+
         public bool IsAuthorColumnVisible
         {
             get => _repo.UIStates.IsAuthorColumnVisibleInHistory;
@@ -602,5 +608,6 @@ namespace SourceGit.ViewModels
         private GridLength _topArea = new(1, GridUnitType.Star);
         private GridLength _bottomArea = new(1, GridUnitType.Star);
         private bool _isCollapseDetails = false;
+        private bool _isCompactRows = false;
     }
 }

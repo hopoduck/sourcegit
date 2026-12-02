@@ -318,7 +318,7 @@ namespace SourceGit.Views
                 if (node.IsFolder)
                 {
                     var posX = e.GetPosition(this).X;
-                    if (posX < node.Depth * 16 + 16)
+                    if (posX < node.Depth * Converters.IntConverters.TreeIndent + 16)
                         return;
 
                     // Let the owner (e.g. WorkingCopy) stage/unstage the whole folder; fall back to toggling.

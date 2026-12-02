@@ -132,6 +132,34 @@ namespace SourceGit.Views
                         ev.Handled = true;
                     };
 
+                    if (!selection.HasFolder)
+                    {
+                        // History and blame read the right side, which is a commit or the working copy
+                        var endCommit = vm.EndPoint as Models.Commit;
+
+                        var history = new MenuItem();
+                        history.Header = App.Text("FileHistory");
+                        history.Icon = this.CreateMenuIcon("Icons.Histories");
+                        history.Click += (_, ev) =>
+                        {
+                            this.ShowWindow(new ViewModels.FileHistories(vm.RepositoryPath, change.Path, endCommit?.SHA));
+                            ev.Handled = true;
+                        };
+
+                        var blame = new MenuItem();
+                        blame.Header = App.Text("Blame");
+                        blame.Icon = this.CreateMenuIcon("Icons.Blame");
+                        blame.IsEnabled = endCommit != null && change.Index != Models.ChangeState.Deleted;
+                        blame.Click += (_, ev) =>
+                        {
+                            this.ShowWindow(new ViewModels.Blame(vm.RepositoryPath, change.Path, endCommit));
+                            ev.Handled = true;
+                        };
+
+                        menu.Items.Add(history);
+                        menu.Items.Add(blame);
+                    }
+
                     menu.Items.Add(patch);
                     menu.Items.Add(new MenuItem() { Header = "-" });
                     menu.Items.Add(resetToLeft);

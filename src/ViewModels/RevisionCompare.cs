@@ -48,6 +48,11 @@ namespace SourceGit.ViewModels
             get => !_repo.IsBare && _endPoint != null;
         }
 
+        public string RepositoryPath
+        {
+            get => _repo.FullPath;
+        }
+
         public bool CanSaveAsPatch
         {
             get => _startPoint != null && _endPoint != null;

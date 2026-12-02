@@ -387,7 +387,7 @@ namespace SourceGit.Views
             if (sender is Grid { DataContext: ViewModels.RevisionFileTreeNode { IsFolder: true } node })
             {
                 var posX = e.GetPosition(this).X;
-                if (posX < node.Depth * 16 + 16)
+                if (posX < node.Depth * Converters.IntConverters.TreeIndent + 16)
                     return;
 
                 await ToggleNodeIsExpandedAsync(node);

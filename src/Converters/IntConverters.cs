@@ -5,6 +5,8 @@ namespace SourceGit.Converters
 {
     public static class IntConverters
     {
+        public const double TreeIndent = 10;
+
         public static readonly FuncValueConverter<int, bool> IsGreaterThanZero =
             new(v => v > 0);
 
@@ -15,7 +17,7 @@ namespace SourceGit.Converters
             new(v => v == 0);
 
         public static readonly FuncValueConverter<int, Thickness> ToTreeMargin =
-            new(v => new Thickness(v * 16, 0, 0, 0));
+            new(v => new Thickness(v * TreeIndent, 0, 0, 0));
 
         public static readonly FuncValueConverter<int, string> ToUnsolvedDesc =
             new(v => v == 0 ? App.Text("MergeConflictEditor.AllResolved") : App.Text("MergeConflictEditor.ConflictsRemaining", v));

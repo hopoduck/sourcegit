@@ -56,7 +56,7 @@
         </UniformGrid>
 
         <!-- Base Information -->
-        <Grid RowDefinitions="22,Auto" ColumnDefinitions="56,*" Margin="0,4,0,0">
+        <Grid RowDefinitions="22,Auto,Auto" ColumnDefinitions="56,*" Margin="0,4,0,0">
           <!-- SHA -->
           <TextBlock Grid.Row="0" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Margin="0,3,0,0" Text="{DynamicResource Text.CommitDetail.Info.SHA}" />
           <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Height="22">
@@ -142,6 +142,27 @@
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
+
+          <!-- REFS -->
+          <TextBlock Grid.Row="2" Grid.Column="0" Classes="info_label" VerticalAlignment="Top" Margin="0,3,0,0" Text="{DynamicResource Text.CommitDetail.Info.Refs}" IsVisible="{Binding HasDecorators}"/>
+          <Border Grid.Row="2" Grid.Column="1" Margin="12,0,0,0" MinHeight="22" IsVisible="{Binding HasDecorators}">
+            <v:CommitRefsPresenter Foreground="{DynamicResource Brush.FG1}"
+                                   FontSize="12"
+                                   AllowWrap="True"
+                                   Margin="0,2,0,2"
+                                   UseCompactBranchNames="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseCompactBranchNamesInGraph}"
+                                   HasSingleRemote="{Binding $parent[v:Histories].HasSingleRemote, FallbackValue=False}"
+                                   Worktrees="{Binding $parent[v:Histories].Worktrees, FallbackValue={x:Null}}"
+                                   PointerReleased="OnCommitRefsPresenterPointerReleased">
+              <!-- Graph colors only exist for commits from the main history list; elsewhere stay gray -->
+              <v:CommitRefsPresenter.UseGraphColor>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                  <Binding Path="$parent[v:Histories].IsVisible" FallbackValue="False"/>
+                  <Binding Path="IsHighlightedInGraph"/>
+                </MultiBinding>
+              </v:CommitRefsPresenter.UseGraphColor>
+            </v:CommitRefsPresenter>
+          </Border>
         </Grid>
 
         <!-- Line -->

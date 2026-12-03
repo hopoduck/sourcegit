@@ -432,18 +432,6 @@ namespace SourceGit.Views
             set => SetAndRaise(SubjectScrollViewportProperty, ref _subjectScrollViewport, value);
         }
 
-        public static readonly DirectProperty<Histories, bool> IsSubjectScrollBarVisibleProperty =
-            AvaloniaProperty.RegisterDirect<Histories, bool>(
-                nameof(IsSubjectScrollBarVisible),
-                static o => o.IsSubjectScrollBarVisible,
-                static (o, v) => o.IsSubjectScrollBarVisible = v);
-
-        public bool IsSubjectScrollBarVisible
-        {
-            get => _isSubjectScrollBarVisible;
-            set => SetAndRaise(IsSubjectScrollBarVisibleProperty, ref _isSubjectScrollBarVisible, value);
-        }
-
         public Histories()
         {
             InitializeComponent();
@@ -870,8 +858,7 @@ namespace SourceGit.Views
                 Math.Abs(lastLayout.RowHeight - rowHeight) > 0.01)
                 CommitGraph.Layout = new(startY, clipWidth, rowHeight);
 
-            if (IsSubjectScrollBarVisible)
-                UpdateSubjectScrollRange(rowsPresenter);
+            UpdateSubjectScrollRange(rowsPresenter);
         }
 
         private void UpdateSubjectScrollRange(DataGridRowsPresenter rowsPresenter)
@@ -902,7 +889,7 @@ namespace SourceGit.Views
 
         private void OnCommitListPointerWheelChanged(object sender, PointerWheelEventArgs e)
         {
-            if (!IsSubjectScrollBarVisible || SubjectScrollMaximum <= 0)
+            if (SubjectScrollMaximum <= 0)
                 return;
 
             var delta = e.Delta.X;
@@ -928,13 +915,11 @@ namespace SourceGit.Views
 
             // Two thresholds so the scrollbar appearing or disappearing cannot toggle the mode back and forth
             var compact = vm.IsCompactRows ? width < CompactRowsExitWidth : width < CompactRowsEnterWidth;
-            vm.IsCompactRows = compact;
 
-            // Kept visible for the whole compact mode: toggling it with the range would resize the
-            // list, which changes the realized rows and so the range again.
-            IsSubjectScrollBarVisible = compact;
-            if (!compact)
+            // The rows are laid out differently in each mode, so an offset from one means nothing in the other
+            if (compact != vm.IsCompactRows)
                 SubjectScrollOffset = 0;
+            vm.IsCompactRows = compact;
 
             var dateOnly = ShowTimeInRows ? width < DateOnlyRowsEnterWidth : width < DateOnlyRowsExitWidth;
             ShowTimeInRows = !dateOnly;
@@ -2161,7 +2146,6 @@ namespace SourceGit.Views
         private double _subjectScrollOffset = 0;
         private double _subjectScrollMaximum = 0;
         private double _subjectScrollViewport = 0;
-        private bool _isSubjectScrollBarVisible = false;
         private bool _resizingAuthorColumn = false;
         private Cursor _resizingCursor = new(StandardCursorType.SizeWestEast);
     }

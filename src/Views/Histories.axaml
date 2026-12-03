@@ -150,8 +150,8 @@
                                            Use24Hours="{Binding Source={x:Static vm:Preferences.Instance}, Path=Use24Hours, Mode=OneWay}"/>
                   </Grid>
 
-                  <!-- Compact rows: this line scrolls horizontally by an offset shared by all rows -->
-                  <v:HorizontalOffsetDecorator IsScrollable="{Binding $parent[v:Histories].((vm:Histories)DataContext).IsCompactRows, FallbackValue=False}"
+                  <!-- Badges and subject scroll horizontally by an offset shared by all rows -->
+                  <v:HorizontalOffsetDecorator IsScrollable="True"
                                                Offset="{Binding $parent[v:Histories].SubjectScrollOffset}">
                   <Grid ColumnDefinitions="Auto,Auto,Auto,*" Margin="2,0,4,0" ClipToBounds="True">
                     <v:CommitStatusIndicator Grid.Column="0"
@@ -378,8 +378,7 @@
                  LargeChange="160"
                  Maximum="{Binding $parent[v:Histories].SubjectScrollMaximum}"
                  ViewportSize="{Binding $parent[v:Histories].SubjectScrollViewport}"
-                 Value="{Binding $parent[v:Histories].SubjectScrollOffset, Mode=TwoWay}"
-                 IsVisible="{Binding $parent[v:Histories].IsSubjectScrollBarVisible}"/>
+                 Value="{Binding $parent[v:Histories].SubjectScrollOffset, Mode=TwoWay}"/>
     </Grid>
 
     <GridSplitter Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"

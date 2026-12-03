@@ -393,9 +393,63 @@ namespace SourceGit.Views
             set => SetAndRaise(ShowTimeInRowsProperty, ref _showTimeInRows, value);
         }
 
+        public static readonly DirectProperty<Histories, double> SubjectScrollOffsetProperty =
+            AvaloniaProperty.RegisterDirect<Histories, double>(
+                nameof(SubjectScrollOffset),
+                static o => o.SubjectScrollOffset,
+                static (o, v) => o.SubjectScrollOffset = v);
+
+        /// <summary>
+        ///     Horizontal offset shared by the second line of every compact commit row.
+        /// </summary>
+        public double SubjectScrollOffset
+        {
+            get => _subjectScrollOffset;
+            set => SetAndRaise(SubjectScrollOffsetProperty, ref _subjectScrollOffset, value);
+        }
+
+        public static readonly DirectProperty<Histories, double> SubjectScrollMaximumProperty =
+            AvaloniaProperty.RegisterDirect<Histories, double>(
+                nameof(SubjectScrollMaximum),
+                static o => o.SubjectScrollMaximum,
+                static (o, v) => o.SubjectScrollMaximum = v);
+
+        public double SubjectScrollMaximum
+        {
+            get => _subjectScrollMaximum;
+            set => SetAndRaise(SubjectScrollMaximumProperty, ref _subjectScrollMaximum, value);
+        }
+
+        public static readonly DirectProperty<Histories, double> SubjectScrollViewportProperty =
+            AvaloniaProperty.RegisterDirect<Histories, double>(
+                nameof(SubjectScrollViewport),
+                static o => o.SubjectScrollViewport,
+                static (o, v) => o.SubjectScrollViewport = v);
+
+        public double SubjectScrollViewport
+        {
+            get => _subjectScrollViewport;
+            set => SetAndRaise(SubjectScrollViewportProperty, ref _subjectScrollViewport, value);
+        }
+
+        public static readonly DirectProperty<Histories, bool> IsSubjectScrollBarVisibleProperty =
+            AvaloniaProperty.RegisterDirect<Histories, bool>(
+                nameof(IsSubjectScrollBarVisible),
+                static o => o.IsSubjectScrollBarVisible,
+                static (o, v) => o.IsSubjectScrollBarVisible = v);
+
+        public bool IsSubjectScrollBarVisible
+        {
+            get => _isSubjectScrollBarVisible;
+            set => SetAndRaise(IsSubjectScrollBarVisibleProperty, ref _isSubjectScrollBarVisible, value);
+        }
+
         public Histories()
         {
             InitializeComponent();
+
+            // Tunnel so Shift+wheel and horizontal wheel reach us before the DataGrid scrolls vertically
+            CommitListContainer.AddHandler(PointerWheelChangedEvent, OnCommitListPointerWheelChanged, RoutingStrategies.Tunnel);
         }
 
         public async Task GotoParent()
@@ -487,6 +541,8 @@ namespace SourceGit.Views
         protected override void OnDataContextChanged(EventArgs e)
         {
             base.OnDataContextChanged(e);
+
+            SubjectScrollOffset = 0;
 
             if (DataContext is ViewModels.Histories vm)
             {
@@ -813,6 +869,50 @@ namespace SourceGit.Views
                 Math.Abs(lastLayout.ClipWidth - clipWidth) > 0.01 ||
                 Math.Abs(lastLayout.RowHeight - rowHeight) > 0.01)
                 CommitGraph.Layout = new(startY, clipWidth, rowHeight);
+
+            if (IsSubjectScrollBarVisible)
+                UpdateSubjectScrollRange(rowsPresenter);
+        }
+
+        private void UpdateSubjectScrollRange(DataGridRowsPresenter rowsPresenter)
+        {
+            // The range follows the realized rows only, so it changes as the list scrolls vertically
+            var maximum = 0.0;
+            var viewport = 0.0;
+            foreach (var child in rowsPresenter.Children)
+            {
+                if (child is DataGridRow { IsVisible: true } row &&
+                    row.FindDescendantOfType<HorizontalOffsetDecorator>() is { } line)
+                {
+                    maximum = Math.Max(maximum, line.Overflow);
+                    viewport = Math.Max(viewport, line.Bounds.Width);
+                }
+            }
+
+            if (maximum < 1)
+                maximum = 0;
+
+            if (Math.Abs(SubjectScrollMaximum - maximum) > 0.5)
+                SubjectScrollMaximum = maximum;
+            if (Math.Abs(SubjectScrollViewport - viewport) > 0.5)
+                SubjectScrollViewport = viewport;
+            if (SubjectScrollOffset > maximum)
+                SubjectScrollOffset = maximum;
+        }
+
+        private void OnCommitListPointerWheelChanged(object sender, PointerWheelEventArgs e)
+        {
+            if (!IsSubjectScrollBarVisible || SubjectScrollMaximum <= 0)
+                return;
+
+            var delta = e.Delta.X;
+            if (Math.Abs(delta) < double.Epsilon && e.KeyModifiers.HasFlag(KeyModifiers.Shift))
+                delta = e.Delta.Y;
+            if (Math.Abs(delta) < double.Epsilon)
+                return;
+
+            SubjectScrollOffset = Math.Clamp(SubjectScrollOffset - delta * SubjectWheelStep, 0, SubjectScrollMaximum);
+            e.Handled = true;
         }
 
         private void OnCommitListSizeChanged(object sender, SizeChangedEventArgs e)
@@ -829,6 +929,12 @@ namespace SourceGit.Views
             // Two thresholds so the scrollbar appearing or disappearing cannot toggle the mode back and forth
             var compact = vm.IsCompactRows ? width < CompactRowsExitWidth : width < CompactRowsEnterWidth;
             vm.IsCompactRows = compact;
+
+            // Kept visible for the whole compact mode: toggling it with the range would resize the
+            // list, which changes the realized rows and so the range again.
+            IsSubjectScrollBarVisible = compact;
+            if (!compact)
+                SubjectScrollOffset = 0;
 
             var dateOnly = ShowTimeInRows ? width < DateOnlyRowsEnterWidth : width < DateOnlyRowsExitWidth;
             ShowTimeInRows = !dateOnly;
@@ -2042,6 +2148,7 @@ namespace SourceGit.Views
         private const double CompactRowsExitWidth = 680;
         private const double DateOnlyRowsEnterWidth = 400;
         private const double DateOnlyRowsExitWidth = 430;
+        private const double SubjectWheelStep = 48;
 
         private Models.Branch _currentBranch = null;
         private Models.Bisect _bisect = null;
@@ -2051,6 +2158,10 @@ namespace SourceGit.Views
         private bool _isScrollToTopVisible = false;
         private bool _isDetailsPanelExpanded = true;
         private bool _showTimeInRows = true;
+        private double _subjectScrollOffset = 0;
+        private double _subjectScrollMaximum = 0;
+        private double _subjectScrollViewport = 0;
+        private bool _isSubjectScrollBarVisible = false;
         private bool _resizingAuthorColumn = false;
         private Cursor _resizingCursor = new(StandardCursorType.SizeWestEast);
     }

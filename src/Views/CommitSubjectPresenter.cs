@@ -119,6 +119,29 @@ namespace SourceGit.Views
             set => SetAndRaise(IssueTrackersProperty, ref _issueTrackers, value);
         }
 
+        protected override Size MeasureOverride(Size availableSize)
+        {
+            // Report the natural width so a parent that measures with unlimited width (the compact
+            // commit rows' horizontal scroll) knows how long the subject is. Clamped otherwise, so
+            // star columns lay out exactly as before.
+            if (_needRebuildInlines)
+            {
+                _needRebuildInlines = false;
+                GenerateFormattedTextElements();
+            }
+
+            var width = 0.0;
+            if (_inlines.Count > 0)
+            {
+                var last = _inlines[^1];
+                width = last.X + last.Text.WidthIncludingTrailingWhitespace;
+                if (last.Element is { Type: Models.InlineElementType.Code })
+                    width += 8;
+            }
+
+            return new Size(Math.Min(width, availableSize.Width), 0);
+        }
+
         public override void Render(DrawingContext context)
         {
             if (_needRebuildInlines)
@@ -174,6 +197,7 @@ namespace SourceGit.Views
             {
                 _needRebuildInlines = true;
                 GenerateInlineElements();
+                InvalidateMeasure();
                 InvalidateVisual();
             }
             else if (change.Property == IssueTrackersProperty)
@@ -193,6 +217,7 @@ namespace SourceGit.Views
                 change.Property == LinkForegroundProperty)
             {
                 _needRebuildInlines = true;
+                InvalidateMeasure();
                 InvalidateVisual();
             }
             else if (change.Property == InlineCodeBackgroundProperty ||
@@ -243,6 +268,7 @@ namespace SourceGit.Views
         {
             _needRebuildInlines = true;
             GenerateInlineElements();
+            InvalidateMeasure();
             InvalidateVisual();
         }
 

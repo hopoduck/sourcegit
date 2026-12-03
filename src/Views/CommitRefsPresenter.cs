@@ -4,6 +4,7 @@ using System.Globalization;
 
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 
@@ -83,6 +84,7 @@ namespace SourceGit.Views
             public double IconWidth { get; set; } = 0.0;
             public double Width { get; set; } = 0.0;
             public List<FormattedText> Remotes { get; set; } = [];
+            public bool IsTruncated { get; set; } = false;
         }
 
         public static readonly StyledProperty<FontFamily> FontFamilyProperty =
@@ -166,6 +168,19 @@ namespace SourceGit.Views
             set => SetValue(ShowTagsProperty, value);
         }
 
+        public static readonly StyledProperty<bool> TruncateLongTagsProperty =
+            AvaloniaProperty.Register<CommitRefsPresenter, bool>(nameof(TruncateLongTags));
+
+        /// <summary>
+        ///     Shortens tag badges wider than <see cref="MaxTagBadgeWidth"/> by eliding the middle of the
+        ///     name, keeping both ends so no naming scheme is assumed. The full name shows as a tooltip.
+        /// </summary>
+        public bool TruncateLongTags
+        {
+            get => GetValue(TruncateLongTagsProperty);
+            set => SetValue(TruncateLongTagsProperty, value);
+        }
+
         public static readonly StyledProperty<List<ViewModels.Worktree>> WorktreesProperty =
             AvaloniaProperty.Register<CommitRefsPresenter, List<ViewModels.Worktree>>(nameof(Worktrees));
 
@@ -177,15 +192,7 @@ namespace SourceGit.Views
 
         public Models.Decorator DecoratorAt(Point point)
         {
-            var x = 1.5;
-            foreach (var item in _items)
-            {
-                x += item.Width + BadgeGap;
-                if (point.X < x)
-                    return item.Decorator;
-            }
-
-            return null;
+            return ItemAt(point)?.Decorator;
         }
 
         public override void Render(DrawingContext context)
@@ -283,8 +290,25 @@ namespace SourceGit.Views
                 change.Property == HasSingleRemoteProperty ||
                 change.Property == BackgroundProperty ||
                 change.Property == ShowTagsProperty ||
+                change.Property == TruncateLongTagsProperty ||
                 change.Property == WorktreesProperty)
                 InvalidateMeasure();
+        }
+
+        protected override void OnPointerMoved(PointerEventArgs e)
+        {
+            base.OnPointerMoved(e);
+
+            var item = ItemAt(e.GetPosition(this));
+            var tip = item is { IsTruncated: true } ? item.Decorator.Name : null;
+            if (!Equals(ToolTip.GetTip(this), tip))
+                ToolTip.SetTip(this, tip);
+        }
+
+        protected override void OnPointerExited(PointerEventArgs e)
+        {
+            base.OnPointerExited(e);
+            ToolTip.SetTip(this, null);
         }
 
         protected override void OnDataContextChanged(EventArgs e)
@@ -322,6 +346,7 @@ namespace SourceGit.Views
             var x = 0.0;
             var allowWrap = AllowWrap;
             var showTags = ShowTags;
+            var truncateTags = TruncateLongTags;
             var worktrees = Worktrees;
             var skippedIdx = new HashSet<int>();
 
@@ -410,6 +435,17 @@ namespace SourceGit.Views
 
                 var iconCount = item.Icons.Count;
                 item.IconWidth = iconCount > 0 ? IconPadding * 2 + IconSize * iconCount + IconSpacing * (iconCount - 1) : 0;
+
+                if (truncateTags && decorator.Type == Models.DecoratorType.Tag)
+                {
+                    var maxLabelWidth = MaxTagBadgeWidth - item.IconWidth - LabelPaddingLeft - LabelPaddingRight;
+                    if (item.Label.Width > maxLabelWidth)
+                    {
+                        item.Label = ElideMiddle(decorator.Name, maxLabelWidth, typeface, labelSize, fg);
+                        item.IsTruncated = true;
+                    }
+                }
+
                 item.Width = item.IconWidth + LabelPaddingLeft + item.Label.Width + LabelPaddingRight;
                 foreach (var remote in item.Remotes)
                     item.Width += RemoteSpacing + remote.Width;
@@ -438,6 +474,52 @@ namespace SourceGit.Views
             return new Size(requiredWidth, requiredHeight);
         }
 
+        private RenderItem ItemAt(Point point)
+        {
+            var x = 1.5;
+            foreach (var item in _items)
+            {
+                x += item.Width + BadgeGap;
+                if (point.X < x)
+                    return item;
+            }
+
+            return null;
+        }
+
+        private static FormattedText ElideMiddle(string name, double maxWidth, Typeface typeface, double fontSize, IBrush fg)
+        {
+            // Keep slightly more of the head than the tail. Binary search on the number of kept
+            // characters, since the measured width grows with it.
+            FormattedText Build(int keep)
+            {
+                var head = (int)Math.Ceiling(keep * 0.55);
+                var text = string.Concat(name.AsSpan(0, head), "…", name.AsSpan(name.Length - (keep - head)));
+                return new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, fontSize, fg);
+            }
+
+            var lo = 2;
+            var hi = name.Length - 1;
+            var best = Build(lo);
+            while (lo <= hi)
+            {
+                var mid = (lo + hi) / 2;
+                var candidate = Build(mid);
+                if (candidate.Width <= maxWidth)
+                {
+                    best = candidate;
+                    lo = mid + 1;
+                }
+                else
+                {
+                    hi = mid - 1;
+                }
+            }
+
+            return best;
+        }
+
+        private const double MaxTagBadgeWidth = 130.0;
         private const double BadgeHeight = 18.0;
         private const double BadgeRadius = 3.0;
         private const double BadgeGap = 4.0;

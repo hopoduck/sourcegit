@@ -23,7 +23,7 @@
       <ColumnDefinition Width="{Binding RightArea, Mode=TwoWay}" MinWidth="100"/>
     </v:HistoriesLayout.ColumnDefinitions>
 
-    <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+    <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" RowDefinitions="*,Auto">
       <v:HistoriesCommitList x:Name="CommitListContainer"
                              Classes="static_scrollbar"
                              ScrollViewer.AllowAutoHide="False"
@@ -150,6 +150,9 @@
                                            Use24Hours="{Binding Source={x:Static vm:Preferences.Instance}, Path=Use24Hours, Mode=OneWay}"/>
                   </Grid>
 
+                  <!-- Compact rows: this line scrolls horizontally by an offset shared by all rows -->
+                  <v:HorizontalOffsetDecorator IsScrollable="{Binding $parent[v:Histories].((vm:Histories)DataContext).IsCompactRows, FallbackValue=False}"
+                                               Offset="{Binding $parent[v:Histories].SubjectScrollOffset}">
                   <Grid ColumnDefinitions="Auto,Auto,Auto,*" Margin="2,0,4,0" ClipToBounds="True">
                     <v:CommitStatusIndicator Grid.Column="0"
                                              CurrentBranch="{Binding $parent[v:Histories].CurrentBranch}"
@@ -171,6 +174,7 @@
                                            VerticalAlignment="Center"
                                            UseGraphColor="{Binding IsHighlightedInGraph, Mode=OneWay}"
                                            UseCompactBranchNames="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseCompactBranchNamesInGraph}"
+                                           TruncateLongTags="{Binding $parent[v:Histories].((vm:Histories)DataContext).IsCompactRows, FallbackValue=False}"
                                            HasSingleRemote="{Binding $parent[v:Histories].HasSingleRemote}"
                                            Worktrees="{Binding $parent[v:Histories].Worktrees}"/>
 
@@ -188,6 +192,7 @@
                                               FontWeight="{Binding IsCurrentHead, Converter={x:Static c:BoolConverters.IsBoldToFontWeight}}"
                                               Opacity="{Binding IsMerged, Converter={x:Static c:BoolConverters.IsMergedToOpacity}}"/>
                   </Grid>
+                  </v:HorizontalOffsetDecorator>
                   </StackPanel>
                 </Border>
               </DataTemplate>
@@ -362,6 +367,19 @@
       </Border>
 
       <v:LoadingIcon Width="48" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLoading}"/>
+
+      <ScrollBar x:Name="SubjectScrollBar"
+                 Grid.Row="1"
+                 Orientation="Horizontal"
+                 AllowAutoHide="False"
+                 Background="{DynamicResource Brush.Contents}"
+                 Minimum="0"
+                 SmallChange="48"
+                 LargeChange="160"
+                 Maximum="{Binding $parent[v:Histories].SubjectScrollMaximum}"
+                 ViewportSize="{Binding $parent[v:Histories].SubjectScrollViewport}"
+                 Value="{Binding $parent[v:Histories].SubjectScrollOffset, Mode=TwoWay}"
+                 IsVisible="{Binding $parent[v:Histories].IsSubjectScrollBarVisible}"/>
     </Grid>
 
     <GridSplitter Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"

@@ -189,29 +189,54 @@ namespace SourceGit.ViewModels
 
         public GridLength LeftArea
         {
-            get => _leftArea;
-            set => SetProperty(ref _leftArea, value);
+            get => new(Preferences.Instance.Layout.HistoriesLeftAreaStar, GridUnitType.Star);
+            set
+            {
+                if (value.IsStar && Preferences.Instance.Layout.HistoriesLeftAreaStar != value.Value)
+                {
+                    Preferences.Instance.Layout.HistoriesLeftAreaStar = value.Value;
+                    OnPropertyChanged();
+                }
+            }
         }
 
         public GridLength RightArea
         {
-            get => _rightArea;
-            set => SetProperty(ref _rightArea, value);
+            get => new(Preferences.Instance.Layout.HistoriesRightAreaStar, GridUnitType.Star);
+            set
+            {
+                if (value.IsStar && Preferences.Instance.Layout.HistoriesRightAreaStar != value.Value)
+                {
+                    Preferences.Instance.Layout.HistoriesRightAreaStar = value.Value;
+                    OnPropertyChanged();
+                }
+            }
         }
 
         public GridLength TopArea
         {
-            get => _topArea;
-            set => SetProperty(ref _topArea, value);
+            get => new(Preferences.Instance.Layout.HistoriesTopAreaStar, GridUnitType.Star);
+            set
+            {
+                if (value.IsStar && Preferences.Instance.Layout.HistoriesTopAreaStar != value.Value)
+                {
+                    Preferences.Instance.Layout.HistoriesTopAreaStar = value.Value;
+                    OnPropertyChanged();
+                }
+            }
         }
 
         public GridLength BottomArea
         {
-            get => _isCollapseDetails ? new GridLength(28, GridUnitType.Pixel) : _bottomArea;
+            get => _isCollapseDetails ? new GridLength(28, GridUnitType.Pixel) : new GridLength(Preferences.Instance.Layout.HistoriesBottomAreaStar, GridUnitType.Star);
             set
             {
-                if (!Preferences.Instance.UseTwoColumnsLayoutInHistories && !_isCollapseDetails)
-                    SetProperty(ref _bottomArea, value);
+                if (!Preferences.Instance.UseTwoColumnsLayoutInHistories && !_isCollapseDetails &&
+                    value.IsStar && Preferences.Instance.Layout.HistoriesBottomAreaStar != value.Value)
+                {
+                    Preferences.Instance.Layout.HistoriesBottomAreaStar = value.Value;
+                    OnPropertyChanged();
+                }
             }
         }
 
@@ -603,10 +628,6 @@ namespace SourceGit.ViewModels
         private bool _isSearchingCommits = false;
         private SearchCommitContext _searchCommitContext = null;
 
-        private GridLength _leftArea = new(1, GridUnitType.Star);
-        private GridLength _rightArea = new(1, GridUnitType.Star);
-        private GridLength _topArea = new(1, GridUnitType.Star);
-        private GridLength _bottomArea = new(1, GridUnitType.Star);
         private bool _isCollapseDetails = false;
         private bool _isCompactRows = false;
     }

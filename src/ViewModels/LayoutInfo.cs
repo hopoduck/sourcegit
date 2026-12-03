@@ -47,6 +47,30 @@ namespace SourceGit.ViewModels
             set;
         } = 250;
 
+        public double HistoriesLeftAreaStar
+        {
+            get;
+            set;
+        } = 1;
+
+        public double HistoriesRightAreaStar
+        {
+            get;
+            set;
+        } = 1;
+
+        public double HistoriesTopAreaStar
+        {
+            get;
+            set;
+        } = 1;
+
+        public double HistoriesBottomAreaStar
+        {
+            get;
+            set;
+        } = 1;
+
         public bool IsSidebarCollapsedInLocalChanges
         {
             get => _isSidebarCollapsedInLocalChanges;

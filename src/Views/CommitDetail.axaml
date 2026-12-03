@@ -35,7 +35,8 @@
           <Rectangle Height=".65" Margin="8,8,12,8" Fill="{DynamicResource Brush.Border2}"/>
 
           <!-- Change List -->
-          <ListBox Background="Transparent"
+          <ListBox x:Name="InfoChangeList"
+                   Background="Transparent"
                    Margin="64,0,12,4"
                    SelectionMode="Single"
                    ItemsSource="{Binding Changes, Converter={x:Static c:ListConverters.Top100Changes}}"
@@ -91,7 +92,7 @@
                   </Grid>
 
                   <!-- Inline diff, created on the first expand -->
-                  <Border Margin="4,2,0,6" MaxHeight="1500" IsVisible="False"/>
+                  <Border Margin="4,2,0,6" IsVisible="False"/>
                 </StackPanel>
               </DataTemplate>
             </ListBox.ItemTemplate>

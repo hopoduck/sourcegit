@@ -28,6 +28,7 @@ namespace SourceGit.Views
         public CommitDetail()
         {
             InitializeComponent();
+            InfoChangeList.AddHandler(RequestBringIntoViewEvent, OnInfoChangeListRequestBringIntoView);
         }
 
         public ContextMenu CreateChangeContextMenu(Models.Change change)
@@ -342,13 +343,19 @@ namespace SourceGit.Views
 
         private void OnChangeDoubleTapped(object sender, TappedEventArgs e)
         {
-            if (DataContext is ViewModels.CommitDetail detail && sender is Grid { DataContext: Models.Change change })
+            if (sender is Grid { DataContext: Models.Change change })
+                ShowInChangesTab(change);
+
+            e.Handled = true;
+        }
+
+        public void ShowInChangesTab(Models.Change change)
+        {
+            if (DataContext is ViewModels.CommitDetail detail)
             {
                 detail.ChangeSelection = new(new List<Models.Change> { change });
                 detail.ActiveTabIndex = 1;
             }
-
-            e.Handled = true;
         }
 
         private void OnChangeTapped(object sender, TappedEventArgs e)
@@ -389,11 +396,38 @@ namespace SourceGit.Views
                 case null:
                     return null;
                 case ViewModels.TextDiffContext text:
-                    // Inline diffs are always unified and without the toolbar, like Fork's commit page
-                    return new TextDiffView() { DataContext = text.IsSideBySide() ? text.SwitchMode() : text };
+                    // Inline diffs are always unified, without the toolbar and as tall as their content, like Fork's commit page
+                    return new InlineTextDiffView() { DataContext = text.IsSideBySide() ? text.SwitchMode() : text };
                 default:
-                    // Binary, image, LFS and submodule changes keep the full view that knows how to show them
-                    return new DiffView() { DataContext = diff };
+                    // Binary, image, LFS and submodule changes keep the full view that knows how to show them.
+                    // It fills whatever height it gets, so it needs a cap inside the scrolling page
+                    return new DiffView() { DataContext = diff, MaxHeight = 1500 };
+            }
+        }
+
+        private void OnInfoChangeListRequestBringIntoView(object sender, RequestBringIntoViewEventArgs e)
+        {
+            // Focusing an expanded row, by clicking its header or its diff text, asks the page to show
+            // the whole row. It is taller than the page, so the page jumps and the header click lands
+            // elsewhere, which cancels the tap that should have collapsed it
+            if (e.TargetObject is not Visual target)
+                return;
+
+            var item = target as ListBoxItem ?? target.FindAncestorOfType<ListBoxItem>();
+            if (item is not { Content: Models.Change } ||
+                item.FindDescendantOfType<StackPanel>() is not { Children: [Grid header, Border { IsVisible: true } diffHost] })
+                return;
+
+            if (target == item)
+            {
+                // Keyboard selection and focus only need the header on screen
+                e.Handled = true;
+                header.BringIntoView();
+            }
+            else if (diffHost.IsVisualAncestorOf(target))
+            {
+                // The diff scrolls nothing of its own; clicking into it must not move the page
+                e.Handled = true;
             }
         }
 

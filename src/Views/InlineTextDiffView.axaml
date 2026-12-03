@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SourceGit.ViewModels"
+             xmlns:v="using:SourceGit.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SourceGit.Views.InlineTextDiffView"
+             x:DataType="vm:CombinedTextDiff"
+             Background="{DynamicResource Brush.Contents}">
+  <Grid>
+    <!-- Content stays null until the diff is shown, so a large one is not laid out up front.
+         A template, like TextDiffView, so the presenter is born with its DataContext and bindings in place -->
+    <ContentControl x:Name="DiffHost">
+      <ContentControl.DataTemplates>
+        <DataTemplate DataType="vm:CombinedTextDiff">
+          <!-- No vertical scrolling of its own: it grows to the whole diff, so the commit page scrolls alone -->
+          <v:CombinedTextDiffPresenter VerticalScrollBarVisibility="Disabled"
+                                       FileName="{Binding Option.Path}"
+                                       Foreground="{DynamicResource Brush.FG1}"
+                                       LineBrush="{DynamicResource Brush.Border2}"
+                                       EmptyContentBackground="{DynamicResource Brush.Diff.EmptyBG}"
+                                       AddedContentBackground="{DynamicResource Brush.Diff.AddedBG}"
+                                       DeletedContentBackground="{DynamicResource Brush.Diff.DeletedBG}"
+                                       AddedHighlightBrush="{DynamicResource Brush.Diff.AddedHighlight}"
+                                       DeletedHighlightBrush="{DynamicResource Brush.Diff.DeletedHighlight}"
+                                       IndicatorForeground="{DynamicResource Brush.FG2}"
+                                       BlockBorderHighlightBrush="{DynamicResource Brush.Diff.BlockBorderHighlight}"
+                                       FontFamily="{DynamicResource Fonts.Monospace}"
+                                       FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorFontSize}"
+                                       TabWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorTabWidth}"
+                                       UseSyntaxHighlighting="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseSyntaxHighlighting}"
+                                       WordWrap="{Binding Source={x:Static vm:Preferences.Instance}, Path=EnableDiffViewWordWrap}"
+                                       ShowHiddenSymbols="{Binding Source={x:Static vm:Preferences.Instance}, Path=ShowHiddenSymbolsInDiffView}"
+                                       SelectedChunk="{Binding SelectedChunk, Mode=TwoWay}"
+                                       BlockNavigation="{Binding BlockNavigation, Mode=OneWay}"/>
+        </DataTemplate>
+      </ContentControl.DataTemplates>
+    </ContentControl>
+
+    <!-- Large diffs are shown in the Changes tab instead -->
+    <StackPanel x:Name="TooLargeTip" Orientation="Vertical" Margin="0,24" IsVisible="False">
+      <Path Width="40" Height="40" Data="{StaticResource Icons.Diff}" Fill="{DynamicResource Brush.FG2}"/>
+      <TextBlock Margin="0,12,0,0"
+                 Text="{DynamicResource Text.Diff.TooLarge}"
+                 FontSize="14"
+                 Foreground="{DynamicResource Brush.FG2}"
+                 HorizontalAlignment="Center"/>
+      <Button Classes="flat"
+              Margin="0,12,0,0"
+              HorizontalAlignment="Center"
+              Content="{DynamicResource Text.Diff.TooLarge.OpenInChanges}"
+              Click="OnOpenInChangesTab"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

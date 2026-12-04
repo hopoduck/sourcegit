@@ -924,7 +924,7 @@ namespace SourceGit.Views
             var dateOnly = ShowTimeInRows ? width < DateOnlyRowsEnterWidth : width < DateOnlyRowsExitWidth;
             ShowTimeInRows = !dateOnly;
 
-            var rowHeight = compact ? 40 : 22;
+            var rowHeight = compact ? 48 : 22;
             if (Math.Abs(CommitListContainer.RowHeight - rowHeight) > 0.01)
                 CommitListContainer.RowHeight = rowHeight;
         }

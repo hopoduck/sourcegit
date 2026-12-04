@@ -113,15 +113,30 @@
 
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate DataType="m:Commit">
-                <Border Padding="{Binding LeftMargin, Converter={x:Static c:DoubleConverters.ToLeftMargin}}" ClipToBounds="True" Background="Transparent">
-                  <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                  <!-- Compact rows: author, SHA and time move into a first line above the subject -->
+                <Border Padding="{Binding LeftMargin, Converter={x:Static c:DoubleConverters.ToLeftMargin}}"
+                        Height="{Binding $parent[DataGrid].RowHeight}"
+                        ClipToBounds="True"
+                        Background="Transparent">
+                  <Grid>
+                  <StackPanel Orientation="Vertical" VerticalAlignment="Center" Spacing="2">
+                  <!-- Compact rows: author, SHA and time move into a smaller, dimmer first line above the subject -->
                   <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto"
                         Height="18"
                         Margin="2,0,4,0"
                         ClipToBounds="True"
                         Opacity="{Binding IsMerged, Converter={x:Static c:BoolConverters.IsMergedToOpacity}}"
                         IsVisible="{Binding $parent[v:Histories].((vm:Histories)DataContext).IsCompactRows, FallbackValue=False}">
+                    <Grid.Styles>
+                      <!-- The global TextBlock style sets FG1, so inheriting from the Grid is not enough -->
+                      <Style Selector="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.FG2}"/>
+                        <Setter Property="FontSize" Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"/>
+                      </Style>
+                      <!-- FG2 sinks into the accent-colored selection background -->
+                      <Style Selector="DataGridRow:selected TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.FG1}"/>
+                      </Style>
+                    </Grid.Styles>
                     <v:Avatar Grid.Column="0"
                               Width="14" Height="14"
                               VerticalAlignment="Center"
@@ -130,20 +145,18 @@
                     <TextBlock Grid.Column="1"
                                Margin="6,0,0,0"
                                VerticalAlignment="Center"
-                               Text="{Binding Author.Name}"
-                               FontWeight="{Binding IsCurrentHead, Converter={x:Static c:BoolConverters.IsBoldToFontWeight}}"/>
+                               Text="{Binding Author.Name}"/>
                     <TextBlock Grid.Column="2"
                                Margin="8,0,0,0"
                                VerticalAlignment="Center"
                                Text="{Binding SHA, Converter={x:Static c:StringConverters.ToShortSHA}}"
                                FontFamily="{DynamicResource Fonts.Monospace}"
-                               Foreground="{DynamicResource Brush.FG2}"/>
+                               Opacity=".75"/>
                     <v:CommitTimeTextBlock Grid.Column="4"
                                            Margin="8,0,0,0"
                                            VerticalAlignment="Center"
                                            FontFeatures="+tnum"
                                            ShowTime="{Binding $parent[v:Histories].ShowTimeInRows}"
-                                           Foreground="{DynamicResource Brush.FG2}"
                                            Timestamp="{Binding AuthorTime, Mode=OneWay}"
                                            ShowAsDateTime="{Binding Source={x:Static vm:Preferences.Instance}, Path=!DisplayTimeAsPeriodInHistories, Mode=OneWay}"
                                            DateTimeFormat="{Binding Source={x:Static vm:Preferences.Instance}, Path=DateTimeFormat, Mode=OneWay}"
@@ -194,6 +207,15 @@
                   </Grid>
                   </v:HorizontalOffsetDecorator>
                   </StackPanel>
+
+                  <!-- Compact rows are tall enough to blur together, so a hairline under the text separates them -->
+                  <Rectangle Height="1"
+                             Margin="2,0,0,0"
+                             VerticalAlignment="Bottom"
+                             Fill="{DynamicResource Brush.Border2}"
+                             IsHitTestVisible="False"
+                             IsVisible="{Binding $parent[v:Histories].((vm:Histories)DataContext).IsCompactRows, FallbackValue=False}"/>
+                  </Grid>
                 </Border>
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>

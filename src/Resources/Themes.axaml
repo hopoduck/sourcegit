@@ -33,6 +33,14 @@
       <Color x:Key="Color.InlineCode">#FFE4E4E4</Color>
       <Color x:Key="Color.InlineCodeFG">Black</Color>
       <Color x:Key="Color.SubPanel">#FFFBFBFB</Color>
+      <!-- Fluent controls (e.g. the light DataGrid selection) use the Light/Dark shades, so all of them are pinned to stop the OS accent leaking in -->
+      <Color x:Key="SystemAccentColor">#FF2A9D8F</Color>
+      <Color x:Key="SystemAccentColorLight1">#FF55B1A5</Color>
+      <Color x:Key="SystemAccentColorLight2">#FF7FC4BC</Color>
+      <Color x:Key="SystemAccentColorLight3">#FFAAD8D2</Color>
+      <Color x:Key="SystemAccentColorDark1">#FF227E72</Color>
+      <Color x:Key="SystemAccentColorDark2">#FF195E56</Color>
+      <Color x:Key="SystemAccentColorDark3">#FF113F39</Color>
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
@@ -67,6 +75,13 @@
       <Color x:Key="Color.InlineCode">#FF383838</Color>
       <Color x:Key="Color.InlineCodeFG">#FFF0F0F0</Color>
       <Color x:Key="Color.SubPanel">#FF272727</Color>
+      <Color x:Key="SystemAccentColor">#FF3FB5A5</Color>
+      <Color x:Key="SystemAccentColorLight1">#FF65C4B7</Color>
+      <Color x:Key="SystemAccentColorLight2">#FF8CD3C9</Color>
+      <Color x:Key="SystemAccentColorLight3">#FFB2E1DB</Color>
+      <Color x:Key="SystemAccentColorDark1">#FF329184</Color>
+      <Color x:Key="SystemAccentColorDark2">#FF266D63</Color>
+      <Color x:Key="SystemAccentColorDark3">#FF194842</Color>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
@@ -93,6 +108,16 @@
   <SolidColorBrush x:Key="Brush.FG2" Color="{DynamicResource Color.FG2}"/>
   <SolidColorBrush x:Key="Brush.Accent" Color="{DynamicResource SystemAccentColor}"/>
   <SolidColorBrush x:Key="Brush.AccentHovered" Color="{DynamicResource SystemListLowColor}"/>
+  <!-- The light DataGrid theme bakes the OS accent into its selection brushes, so they follow our accent here -->
+  <SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="{DynamicResource SystemAccentColor}"/>
+  <SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="{DynamicResource SystemAccentColor}"/>
+  <SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="{DynamicResource SystemAccentColor}"/>
+  <SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="{DynamicResource SystemAccentColor}"/>
+  <!-- A faint tint keeps text and ref badges as readable as on unselected rows -->
+  <x:Double x:Key="DataGridRowSelectedBackgroundOpacity">0.3</x:Double>
+  <x:Double x:Key="DataGridRowSelectedHoveredBackgroundOpacity">0.38</x:Double>
+  <x:Double x:Key="DataGridRowSelectedUnfocusedBackgroundOpacity">0.25</x:Double>
+  <x:Double x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundOpacity">0.33</x:Double>
   <SolidColorBrush x:Key="Brush.Diff.EmptyBG" Color="{DynamicResource Color.Diff.EmptyBG}"/>
   <SolidColorBrush x:Key="Brush.Diff.AddedBG" Color="{DynamicResource Color.Diff.AddedBG}"/>
   <SolidColorBrush x:Key="Brush.Diff.DeletedBG" Color="{DynamicResource Color.Diff.DeletedBG}"/>

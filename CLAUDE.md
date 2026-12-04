@@ -27,6 +27,14 @@ dotnet publish -c Release -r win-x64 -o <dir> src/SourceGit.csproj   # AOT + tri
 - SourceGit is single-instance: launching a second exe forwards its arguments to the running instance over IPC and exits. To run a dev build next to an installed one, use Portable Mode by creating a `data` folder next to the exe, which gives it separate settings and a separate instance lock. Otherwise settings live in `%APPDATA%\SourceGit` on Windows.
 - CLI: `SourceGit <DIR>` opens a repo, `--history <FILE_OR_DIR>` shows file history, `--blame <FILE>` blames a file.
 
+## App verification (verify-app)
+
+- type: native (Avalonia)
+- build: `dotnet build src/SourceGit.csproj -c Debug`
+- exe: `src\bin\Debug\net10.0\SourceGit.exe <repo dir>`, launched from the repo root
+- instances: the installed SourceGit is usually running, so the Debug exe runs in Portable Mode. `src/bin/Debug/net10.0/data/` (gitignored) is that portable config, seeded from `%APPDATA%\SourceGit\preference.json`. Keep it: deleting it loses the seeded settings, and without it the launch is forwarded to the installed copy.
+- The window's minimum width is 1040. At 1040x760 the commit list is under 640px, which switches it to compact two-line rows.
+
 ## Architecture
 
 `src/` is split by layer:

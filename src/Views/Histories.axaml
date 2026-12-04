@@ -101,6 +101,14 @@
               </ControlTemplate>
             </Setter>
           </Style>
+
+          <!-- Compact rows have room to spare, so their subject is one step larger than the 1-line rows -->
+          <Style Selector="v|CommitSubjectPresenter.subject">
+            <Setter Property="FontSize" Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize}"/>
+          </Style>
+          <Style Selector="v|CommitSubjectPresenter.subject.compact">
+            <Setter Property="FontSize" Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Increase}}"/>
+          </Style>
         </DataGrid.Styles>
 
         <DataGrid.Columns>
@@ -192,9 +200,10 @@
                                            Worktrees="{Binding $parent[v:Histories].Worktrees}"/>
 
                     <v:CommitSubjectPresenter Grid.Column="3"
+                                              Classes="subject"
+                                              Classes.compact="{Binding $parent[v:Histories].((vm:Histories)DataContext).IsCompactRows, FallbackValue=False}"
                                               Height="22"
                                               FontFamily="{DynamicResource Fonts.Default}"
-                                              FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize}"
                                               CodeFontFamily="{DynamicResource Fonts.Monospace}"
                                               InlineCodeBackground="{DynamicResource Brush.InlineCode}"
                                               InlineCodeForeground="{DynamicResource Brush.InlineCodeFG}"

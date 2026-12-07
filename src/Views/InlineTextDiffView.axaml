@@ -30,8 +30,8 @@
                                        FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorFontSize}"
                                        TabWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorTabWidth}"
                                        UseSyntaxHighlighting="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseSyntaxHighlighting}"
-                                       WordWrap="{Binding Source={x:Static vm:Preferences.Instance}, Path=EnableDiffViewWordWrap}"
-                                       ShowHiddenSymbols="{Binding Source={x:Static vm:Preferences.Instance}, Path=ShowHiddenSymbolsInDiffView}"
+                                       WordWrap="False"
+                                       ShowHiddenSymbols="False"
                                        SelectedChunk="{Binding SelectedChunk, Mode=TwoWay}"
                                        BlockNavigation="{Binding BlockNavigation, Mode=OneWay}"/>
         </DataTemplate>

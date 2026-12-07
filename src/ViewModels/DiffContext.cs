@@ -49,10 +49,20 @@ namespace SourceGit.ViewModels
             private set => SetProperty(ref _unifiedLines, value);
         }
 
-        public DiffContext(string repo, Models.DiffOption option, DiffContext previous = null)
+        /// <summary>
+        ///     When set, this diff ignores the shared view options (full file, side-by-side, ignore whitespace,
+        ///     word wrap, hidden symbols) and always shows a unified diff with changed hunks only.
+        /// </summary>
+        public bool IgnoreViewOptions
+        {
+            get;
+        }
+
+        public DiffContext(string repo, Models.DiffOption option, DiffContext previous = null, bool ignoreViewOptions = false)
         {
             _repo = repo;
             _option = option;
+            IgnoreViewOptions = ignoreViewOptions;
 
             if (previous != null)
             {
@@ -92,24 +102,25 @@ namespace SourceGit.ViewModels
 
         public void CheckSettings()
         {
-            var pref = Preferences.Instance;
+            var useFullText = UseFullTextDiff;
+            var ignoreWhitespace = IgnoreWhitespaceChanges;
 
             if (Content is TextDiffContext ctx)
             {
-                if ((pref.UseFullTextDiff && _info.UnifiedLines != _entireFileLines) ||
-                    (!pref.UseFullTextDiff && _info.UnifiedLines == _entireFileLines) ||
-                    (pref.IgnoreWhitespaceChangesInDiff != _info.IgnoreWhitespace))
+                if ((useFullText && _info.UnifiedLines != _entireFileLines) ||
+                    (!useFullText && _info.UnifiedLines == _entireFileLines) ||
+                    (ignoreWhitespace != _info.IgnoreWhitespace))
                 {
                     LoadContent();
                     return;
                 }
 
-                if (ctx.IsSideBySide() != pref.UseSideBySideDiff && !ctx.Data.IsNewOrDeletedFile)
+                if (ctx.IsSideBySide() != UseSideBySideDiff && !ctx.Data.IsNewOrDeletedFile)
                     Content = ctx.SwitchMode();
             }
             else if (Content is Models.NoOrEOLChange)
             {
-                if (pref.IgnoreWhitespaceChangesInDiff != _info.IgnoreWhitespace)
+                if (ignoreWhitespace != _info.IgnoreWhitespace)
                     LoadContent();
             }
         }
@@ -129,10 +140,9 @@ namespace SourceGit.ViewModels
 
             Task.Run(async () =>
             {
-                var pref = Preferences.Instance;
-                var numLines = pref.UseFullTextDiff ? _entireFileLines : _unifiedLines;
-                var ignoreWhitespace = pref.IgnoreWhitespaceChangesInDiff;
-                var ignoreCRAtEOL = pref.IgnoreCRAtEOLInDiff;
+                var numLines = UseFullTextDiff ? _entireFileLines : _unifiedLines;
+                var ignoreWhitespace = IgnoreWhitespaceChanges;
+                var ignoreCRAtEOL = Preferences.Instance.IgnoreCRAtEOLInDiff;
 
                 var latest = await new Commands.Diff(_repo, _option, numLines, ignoreWhitespace, ignoreCRAtEOL)
                     .ReadAsync()
@@ -188,7 +198,7 @@ namespace SourceGit.ViewModels
                         IsTextDiff = true;
                         IsIgnoreWhitespaceVisible = true;
 
-                        if (Preferences.Instance.UseSideBySideDiff && !cur.IsNewOrDeletedFile)
+                        if (UseSideBySideDiff && !cur.IsNewOrDeletedFile)
                             Content = new TwoSideTextDiff(_option, cur, _content as TextDiffContext);
                         else
                             Content = new CombinedTextDiff(_option, cur, _content as TextDiffContext);
@@ -379,6 +389,10 @@ namespace SourceGit.ViewModels
                     NewHash.Equals(other.NewHash, StringComparison.Ordinal);
             }
         }
+
+        private bool UseFullTextDiff => !IgnoreViewOptions && Preferences.Instance.UseFullTextDiff;
+        private bool UseSideBySideDiff => !IgnoreViewOptions && Preferences.Instance.UseSideBySideDiff;
+        private bool IgnoreWhitespaceChanges => !IgnoreViewOptions && Preferences.Instance.IgnoreWhitespaceChangesInDiff;
 
         private readonly int _entireFileLines = 999999999;
         private readonly string _repo;

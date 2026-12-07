@@ -372,8 +372,9 @@ namespace SourceGit.Views
             var expand = !diffHost.IsVisible;
             if (expand && diffHost.Tag == null)
             {
-                // Loaded only when expanded, so commits with many files stay cheap to show
-                var diff = new ViewModels.DiffContext(repo.FullPath, new Models.DiffOption(commit, change));
+                // Loaded only when expanded, so commits with many files stay cheap to show.
+                // It has no toolbar, so it ignores the shared view options and always shows changed hunks only
+                var diff = new ViewModels.DiffContext(repo.FullPath, new Models.DiffOption(commit, change), null, true);
                 diffHost.Tag = diff;
                 diff.PropertyChanged += (_, ev) =>
                 {

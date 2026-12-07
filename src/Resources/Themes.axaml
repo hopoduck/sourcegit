@@ -1,7 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ResourceDictionary.ThemeDictionaries>
-    <ResourceDictionary x:Key="Light">
+    <!-- Keyed Default, not Light: Fluent keeps its light resources under Default and looks ours up by that key, so a Light key lets the OS accent leak in -->
+    <ResourceDictionary x:Key="Default">
       <Color x:Key="Color.Window">#FFF4F4F4</Color>
       <Color x:Key="Color.WindowBorder">#FF999999</Color>
       <Color x:Key="Color.TitleBar">#FFF2F0F0</Color>

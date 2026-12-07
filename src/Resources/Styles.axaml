@@ -529,6 +529,15 @@
     <Setter Property="TextDecorations" Value="Strikethrough"/>
   </Style>
 
+  <!-- Selected text keeps its own foreground, so the highlight stays translucent to leave body text and links readable -->
+  <Style Selector="SelectableTextBlock">
+    <Setter Property="SelectionBrush">
+      <Setter.Value>
+        <SolidColorBrush Opacity="0.5" Color="{DynamicResource SystemAccentColor}" />
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <Style Selector="Run.subject">
     <Setter Property="FontSize" Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static v:CommitMessagePresenter.IncreaseSubjectSize}}"/>
   </Style>

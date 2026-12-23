@@ -25,6 +25,8 @@
   <x:String x:Key="Text.App.HideOthers" xml:space="preserve">다른 항목 숨기기</x:String>
   <x:String x:Key="Text.App.ShowAll" xml:space="preserve">모두 보기</x:String>
   <x:String x:Key="Text.Apply.3Way" xml:space="preserve">3방향 병합</x:String>
+  <x:String x:Key="Text.Apply.CommitChanges" xml:space="preserve">변경 사항 커밋</x:String>
+  <x:String x:Key="Text.Apply.CommitChanges.Tip" xml:space="preserve">`git apply` 대신 `git am` 사용</x:String>
   <x:String x:Key="Text.Apply.File.Placeholder" xml:space="preserve">적용할 패치 파일을 선택하세요</x:String>
   <x:String x:Key="Text.Apply.IgnoreWS" xml:space="preserve">공백 변경 사항 무시</x:String>
   <x:String x:Key="Text.Apply.Source" xml:space="preserve">원본:</x:String>
@@ -52,13 +54,17 @@
   <x:String x:Key="Text.Bisect.Bad">나쁨</x:String>
   <x:String x:Key="Text.Bisect.Good">좋음</x:String>
   <x:String x:Key="Text.Bisect.Skip">건너뛰기</x:String>
+  <x:String x:Key="Text.Bisect.WaitingForCheckoutAnother">이진 탐색 중. 다른 커밋을 체크아웃한 뒤 '좋음' 또는 '나쁨'으로 표시하세요.</x:String>
+  <x:String x:Key="Text.Bisect.WaitingForFirstBad">이진 탐색 중. 현재 커밋을 '나쁨'으로 표시하거나, 다른 커밋을 체크아웃한 뒤 '나쁨'으로 표시하세요.</x:String>
   <x:String x:Key="Text.Bisect.WaitingForFirstGood">이진 탐색 중. 현재 커밋을 '좋음' 또는 '나쁨'으로 표시하고 다른 커밋을 체크아웃하세요.</x:String>
   <x:String x:Key="Text.Bisect.WaitingForMark">이진 탐색 중. 현재 HEAD가 '좋음' 상태입니까, '나쁨' 상태입니까?</x:String>
   <x:String x:Key="Text.Blame" xml:space="preserve">블레임</x:String>
   <x:String x:Key="Text.Blame.BlameOnPreviousRevision" xml:space="preserve">이전 리비전으로 책임 추적</x:String>
   <x:String x:Key="Text.Blame.IgnoreWhitespace" xml:space="preserve">공백 변경 무시</x:String>
+  <x:String x:Key="Text.Blame.Tips" xml:space="preserve">Ctrl(Windows/Linux) 또는 ⌘(macOS)을 누른 채 커밋 SHA를 클릭하면 해당 리비전을 기준으로 책임 추적 데이터를 다시 만듭니다.</x:String>
   <x:String x:Key="Text.Blame.TypeNotSupported" xml:space="preserve">이 파일은 책임 추적 기능을 지원하지 않습니다</x:String>
   <x:String x:Key="Text.BranchCM.Checkout" xml:space="preserve">${0}$(으)로 체크아웃...</x:String>
+  <x:String x:Key="Text.BranchCM.CheckoutAsWorktree" xml:space="preserve">${0}$을(를) 워크트리로 체크아웃...</x:String>
   <x:String x:Key="Text.BranchCM.CompareTwo" xml:space="preserve">선택한 두 브랜치 비교하기</x:String>
   <x:String x:Key="Text.BranchCM.CompareWith" xml:space="preserve">다음과 비교...</x:String>
   <x:String x:Key="Text.BranchCM.CompareWithHead" xml:space="preserve">HEAD와 비교</x:String>
@@ -76,6 +82,7 @@
   <x:String x:Key="Text.BranchCM.InteractiveRebase.Manually" xml:space="preserve">${1}$을(를) 기반으로 ${0}$ 대화형 리베이스</x:String>
   <x:String x:Key="Text.BranchCM.Merge" xml:space="preserve">${0}$을(를) ${1}$(으)로 병합...</x:String>
   <x:String x:Key="Text.BranchCM.MergeMultiBranches" xml:space="preserve">선택한 {0}개의 브랜치를 현재 브랜치로 병합</x:String>
+  <x:String x:Key="Text.BranchCM.Pin" xml:space="preserve">${0}$ 고정</x:String>
   <x:String x:Key="Text.BranchCM.Pull" xml:space="preserve">${0}$ Pull</x:String>
   <x:String x:Key="Text.BranchCM.PullInto" xml:space="preserve">${0}$에서 ${1}$(으)로 Pull...</x:String>
   <x:String x:Key="Text.BranchCM.Push" xml:space="preserve">${0}$(으)로 Push</x:String>
@@ -84,11 +91,13 @@
   <x:String x:Key="Text.BranchCM.ResetToSelectedCommit" xml:space="preserve">${0}$을(를) ${1}$(으)로 리셋...</x:String>
   <x:String x:Key="Text.BranchCM.SwitchToWorktree" xml:space="preserve">${0}$(워크트리)로 전환</x:String>
   <x:String x:Key="Text.BranchCM.Tracking" xml:space="preserve">추적 브랜치 설정...</x:String>
+  <x:String x:Key="Text.BranchCM.Unpin" xml:space="preserve">${0}$ 고정 해제</x:String>
   <x:String x:Key="Text.BranchCM.UnsetUpstream" xml:space="preserve">업스트림 ${0}$ 설정 해제</x:String>
   <x:String x:Key="Text.BranchTree.Ahead" xml:space="preserve">{0}개 커밋 앞섬</x:String>
   <x:String x:Key="Text.BranchTree.AheadBehind" xml:space="preserve">{0}개 커밋 앞섬, {1}개 커밋 뒤처짐</x:String>
   <x:String x:Key="Text.BranchTree.Behind" xml:space="preserve">{0}개 커밋 뒤처짐</x:String>
   <x:String x:Key="Text.BranchTree.InvalidUpstream" xml:space="preserve">유효하지 않음</x:String>
+  <x:String x:Key="Text.BranchTree.PushURL" xml:space="preserve">PUSH URL</x:String>
   <x:String x:Key="Text.BranchTree.Remote" xml:space="preserve">원격</x:String>
   <x:String x:Key="Text.BranchTree.Status" xml:space="preserve">상태</x:String>
   <x:String x:Key="Text.BranchTree.Tracking" xml:space="preserve">추적 중</x:String>
@@ -115,9 +124,20 @@
   <x:String x:Key="Text.Checkout.WarnUpdatingSubmodules" xml:space="preserve">다음 서브모듈을 업데이트해야 합니다:{0}업데이트하시겠습니까?</x:String>
   <x:String x:Key="Text.Checkout.WithFastForward" xml:space="preserve">체크아웃 &amp; Fast-Forward</x:String>
   <x:String x:Key="Text.Checkout.WithFastForward.Upstream" xml:space="preserve">Fast-Forward 대상:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree" xml:space="preserve">브랜치를 워크트리로 체크아웃</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.LocalBranch" xml:space="preserve">로컬 브랜치:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.NewBranchName" xml:space="preserve">새 브랜치 이름:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.NewBranchName.Placeholder" xml:space="preserve">선택 사항. 기본값은 대상 폴더 이름입니다.</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.RemoteBranch" xml:space="preserve">원격 브랜치:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.Tracking" xml:space="preserve">이 원격 브랜치를 추적합니다.</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.WorktreePath" xml:space="preserve">워크트리 경로:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.WorktreePath.Placeholder" xml:space="preserve">이 워크트리의 경로입니다. 상대 경로를 지원합니다.</x:String>
   <x:String x:Key="Text.CheckoutBranchFromStash" xml:space="preserve">스태시에서 브랜치 체크아웃</x:String>
   <x:String x:Key="Text.CheckoutBranchFromStash.Branch" xml:space="preserve">새로운 브랜치:</x:String>
   <x:String x:Key="Text.CheckoutBranchFromStash.Stash" xml:space="preserve">스태시:</x:String>
+  <x:String x:Key="Text.CheckoutDetached" xml:space="preserve">커밋 또는 태그 체크아웃</x:String>
+  <x:String x:Key="Text.CheckoutDetached.Target" xml:space="preserve">대상:</x:String>
+  <x:String x:Key="Text.CheckoutDetached.Warning" xml:space="preserve">경고: 이 작업을 수행하면 HEAD가 분리됩니다</x:String>
   <x:String x:Key="Text.CherryPick" xml:space="preserve">체리픽</x:String>
   <x:String x:Key="Text.CherryPick.AppendSourceToMessage" xml:space="preserve">커밋 메시지에 원본 추가</x:String>
   <x:String x:Key="Text.CherryPick.Commit" xml:space="preserve">커밋:</x:String>
@@ -176,6 +196,7 @@
   <x:String x:Key="Text.CommitDetail.Files.LFS" xml:space="preserve">LFS 파일</x:String>
   <x:String x:Key="Text.CommitDetail.Files.Search" xml:space="preserve">파일 검색...</x:String>
   <x:String x:Key="Text.CommitDetail.Files.Submodule" xml:space="preserve">서브모듈</x:String>
+  <x:String x:Key="Text.CommitDetail.Files.Tips" xml:space="preserve">내용을 볼 파일을 선택하세요</x:String>
   <x:String x:Key="Text.CommitDetail.Info" xml:space="preserve">정보</x:String>
   <x:String x:Key="Text.CommitDetail.Info.Author" xml:space="preserve">작성자</x:String>
   <x:String x:Key="Text.CommitDetail.Info.Committer" xml:space="preserve">커밋터</x:String>
@@ -237,6 +258,7 @@
   <x:String x:Key="Text.Configure.Git.AutoFetchIntervalSuffix" xml:space="preserve">분</x:String>
   <x:String x:Key="Text.Configure.Git.ConventionalTypesOverride" xml:space="preserve">Conventional Commit 유형</x:String>
   <x:String x:Key="Text.Configure.Git.DefaultRemote" xml:space="preserve">기본 원격</x:String>
+  <x:String x:Key="Text.Configure.Git.EnableRecursiveWhenAutoUpdatingSubmodules" xml:space="preserve">서브모듈 자동 업데이트 시 `--recursive` 사용</x:String>
   <x:String x:Key="Text.Configure.Git.PreferredMergeMode" xml:space="preserve">선호하는 병합 모드</x:String>
   <x:String x:Key="Text.Configure.IssueTracker" xml:space="preserve">이슈 트래커</x:String>
   <x:String x:Key="Text.Configure.IssueTracker.AddSampleAzure" xml:space="preserve">Azure DevOps 규칙 추가</x:String>
@@ -319,6 +341,7 @@
   <x:String x:Key="Text.CreateTag.Type.Lightweight" xml:space="preserve">경량 태그</x:String>
   <x:String x:Key="Text.CtrlClickTip" xml:space="preserve">Ctrl을 누른 채 클릭하면 바로 시작합니다</x:String>
   <x:String x:Key="Text.Cut" xml:space="preserve">잘라내기</x:String>
+  <x:String x:Key="Text.Dashboard" xml:space="preserve">대시보드</x:String>
   <x:String x:Key="Text.DealWithLocalChanges.Discard" xml:space="preserve">폐기</x:String>
   <x:String x:Key="Text.DealWithLocalChanges.DoNothing" xml:space="preserve">아무것도 하지 않기</x:String>
   <x:String x:Key="Text.DealWithLocalChanges.StashAndReapply" xml:space="preserve">스태시 &amp; 재적용</x:String>
@@ -327,6 +350,8 @@
   <x:String x:Key="Text.DeinitSubmodule.Path" xml:space="preserve">서브모듈:</x:String>
   <x:String x:Key="Text.DeleteBranch" xml:space="preserve">브랜치 삭제</x:String>
   <x:String x:Key="Text.DeleteBranch.Branch" xml:space="preserve">브랜치:</x:String>
+  <x:String x:Key="Text.DeleteBranch.DeleteAttachedWorktree" xml:space="preserve">이 브랜치의 워크트리도 삭제</x:String>
+  <x:String x:Key="Text.DeleteBranch.Force" xml:space="preserve">병합되지 않은 커밋이 있어도 강제 삭제</x:String>
   <x:String x:Key="Text.DeleteBranch.IsRemoteTip" xml:space="preserve">원격 브랜치를 삭제하려고 합니다!!!</x:String>
   <x:String x:Key="Text.DeleteBranch.WithTrackingRemote" xml:space="preserve">원격 브랜치 ${0}$도 함께 삭제</x:String>
   <x:String x:Key="Text.DeleteMultiBranch" xml:space="preserve">여러 브랜치 삭제</x:String>
@@ -348,6 +373,8 @@
   <x:String x:Key="Text.DeleteTag.Tag" xml:space="preserve">태그:</x:String>
   <x:String x:Key="Text.DeleteTag.WithRemote" xml:space="preserve">원격 저장소에서도 삭제</x:String>
   <x:String x:Key="Text.Diff.Binary" xml:space="preserve">바이너리 비교</x:String>
+  <x:String x:Key="Text.Diff.Binary.ViewContentOfNew" xml:space="preserve">새 내용 보기</x:String>
+  <x:String x:Key="Text.Diff.EmptyFile" xml:space="preserve">빈 파일</x:String>
   <x:String x:Key="Text.Diff.First" xml:space="preserve">첫 번째 차이점</x:String>
   <x:String x:Key="Text.Diff.IgnoreWhitespace" xml:space="preserve">공백 변경 사항 무시</x:String>
   <x:String x:Key="Text.Diff.Image.Blend" xml:space="preserve">혼합</x:String>
@@ -390,6 +417,12 @@
   <x:String x:Key="Text.Discard.IncludeUntracked" xml:space="preserve">추적하지 않는 파일 포함</x:String>
   <x:String x:Key="Text.Discard.Total" xml:space="preserve">{0}개의 변경 사항이 폐기됩니다</x:String>
   <x:String x:Key="Text.Discard.Warning" xml:space="preserve">이 작업은 되돌릴 수 없습니다!!!</x:String>
+  <x:String x:Key="Text.EditApiKey" xml:space="preserve">API 키 편집</x:String>
+  <x:String x:Key="Text.EditApiKey.ApiKey" xml:space="preserve">API 키</x:String>
+  <x:String x:Key="Text.EditApiKey.EnvironmentVariable" xml:space="preserve">환경 변수</x:String>
+  <x:String x:Key="Text.EditApiKey.InvalidStorage" xml:space="preserve">Linux에서 시스템 자격 증명 관리자에 키를 저장하려면 `secret-tool`을 설치해야 합니다</x:String>
+  <x:String x:Key="Text.EditApiKey.Server" xml:space="preserve">서버</x:String>
+  <x:String x:Key="Text.EditApiKey.Storage" xml:space="preserve">저장 위치</x:String>
   <x:String x:Key="Text.EditBranchDescription" xml:space="preserve">브랜치 설명 수정</x:String>
   <x:String x:Key="Text.EditBranchDescription.Target" xml:space="preserve">대상:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Bookmark" xml:space="preserve">북마크:</x:String>
@@ -405,6 +438,9 @@
   <x:String x:Key="Text.Fetch.NoTags" xml:space="preserve">태그 없이 Fetch</x:String>
   <x:String x:Key="Text.Fetch.Remote" xml:space="preserve">원격:</x:String>
   <x:String x:Key="Text.Fetch.Title" xml:space="preserve">원격 변경 사항 Fetch</x:String>
+  <x:String x:Key="Text.File.Binary" xml:space="preserve">바이너리 파일</x:String>
+  <x:String x:Key="Text.File.HexViewer" xml:space="preserve">HEX 뷰어</x:String>
+  <x:String x:Key="Text.File.HexViewer.GotoAddress" xml:space="preserve">주소로 이동...</x:String>
   <x:String x:Key="Text.FileCM.AssumeUnchanged" xml:space="preserve">변경되지 않음으로 간주</x:String>
   <x:String x:Key="Text.FileCM.CustomAction" xml:space="preserve">사용자 지정 작업</x:String>
   <x:String x:Key="Text.FileCM.Discard" xml:space="preserve">폐기...</x:String>
@@ -422,14 +458,25 @@
   <x:String x:Key="Text.FileHistory" xml:space="preserve">파일 히스토리</x:String>
   <x:String x:Key="Text.FileHistory.FileChange" xml:space="preserve">변경 사항</x:String>
   <x:String x:Key="Text.FileHistory.FileContent" xml:space="preserve">내용</x:String>
+  <x:String x:Key="Text.FileModeChange" xml:space="preserve">파일 모드 변경: </x:String>
+  <x:String x:Key="Text.FileModeChange.Deleted" xml:space="preserve">삭제된 파일 모드: </x:String>
+  <x:String x:Key="Text.FileModeChange.Directory" xml:space="preserve">디렉터리</x:String>
+  <x:String x:Key="Text.FileModeChange.Executable" xml:space="preserve">실행 파일</x:String>
+  <x:String x:Key="Text.FileModeChange.New" xml:space="preserve">새 파일 모드: </x:String>
+  <x:String x:Key="Text.FileModeChange.Normal" xml:space="preserve">일반</x:String>
+  <x:String x:Key="Text.FileModeChange.Submodule" xml:space="preserve">서브모듈</x:String>
+  <x:String x:Key="Text.FileModeChange.Symlink" xml:space="preserve">심볼릭 링크</x:String>
+  <x:String x:Key="Text.FileModeChange.Unknown" xml:space="preserve">알 수 없음</x:String>
   <x:String x:Key="Text.GitFlow" xml:space="preserve">Git-Flow</x:String>
   <x:String x:Key="Text.GitFlow.DevelopBranch" xml:space="preserve">개발 브랜치:</x:String>
   <x:String x:Key="Text.GitFlow.Feature" xml:space="preserve">Feature:</x:String>
   <x:String x:Key="Text.GitFlow.FeaturePrefix" xml:space="preserve">Feature 접두사:</x:String>
+  <x:String x:Key="Text.GitFlow.Finish" xml:space="preserve">${0}$ 완료</x:String>
   <x:String x:Key="Text.GitFlow.FinishFeature" xml:space="preserve">FLOW - Feature 완료</x:String>
   <x:String x:Key="Text.GitFlow.FinishHotfix" xml:space="preserve">FLOW - Hotfix 완료</x:String>
   <x:String x:Key="Text.GitFlow.FinishRelease" xml:space="preserve">FLOW - Release 완료</x:String>
   <x:String x:Key="Text.GitFlow.FinishTarget" xml:space="preserve">대상:</x:String>
+  <x:String x:Key="Text.GitFlow.FinishWithRebase" xml:space="preserve">병합 전 리베이스</x:String>
   <x:String x:Key="Text.GitFlow.FinishWithSquash" xml:space="preserve">병합 시 스쿼시</x:String>
   <x:String x:Key="Text.GitFlow.Hotfix" xml:space="preserve">핫픽스:</x:String>
   <x:String x:Key="Text.GitFlow.HotfixPrefix" xml:space="preserve">Hotfix 접두사:</x:String>
@@ -438,10 +485,12 @@
   <x:String x:Key="Text.GitFlow.ProductionBranch" xml:space="preserve">운영 브랜치:</x:String>
   <x:String x:Key="Text.GitFlow.Release" xml:space="preserve">릴리스:</x:String>
   <x:String x:Key="Text.GitFlow.ReleasePrefix" xml:space="preserve">Release 접두사:</x:String>
+  <x:String x:Key="Text.GitFlow.StartAt" xml:space="preserve">시작 지점:</x:String>
   <x:String x:Key="Text.GitFlow.StartFeature" xml:space="preserve">Feature 시작...</x:String>
   <x:String x:Key="Text.GitFlow.StartFeatureTitle" xml:space="preserve">FLOW - Feature 시작</x:String>
   <x:String x:Key="Text.GitFlow.StartHotfix" xml:space="preserve">Hotfix 시작...</x:String>
   <x:String x:Key="Text.GitFlow.StartHotfixTitle" xml:space="preserve">FLOW - Hotfix 시작</x:String>
+  <x:String x:Key="Text.GitFlow.StartName" xml:space="preserve">이름:</x:String>
   <x:String x:Key="Text.GitFlow.StartPlaceholder" xml:space="preserve">이름 입력</x:String>
   <x:String x:Key="Text.GitFlow.StartRelease" xml:space="preserve">Release 시작...</x:String>
   <x:String x:Key="Text.GitFlow.StartReleaseTitle" xml:space="preserve">FLOW - Release 시작</x:String>
@@ -475,7 +524,10 @@
   <x:String x:Key="Text.GitLFS.Remote" xml:space="preserve">원격:</x:String>
   <x:String x:Key="Text.GitLFS.Track" xml:space="preserve">'{0}' 이름의 파일 추적</x:String>
   <x:String x:Key="Text.GitLFS.TrackByExtension" xml:space="preserve">모든 *{0} 파일 추적</x:String>
+  <x:String x:Key="Text.GotoLine" xml:space="preserve">줄로 이동</x:String>
+  <x:String x:Key="Text.GotoLine.Range" xml:space="preserve">줄 {0} - {1}</x:String>
   <x:String x:Key="Text.GotoRevisionSelector" xml:space="preserve">커밋 선택</x:String>
+  <x:String x:Key="Text.Histories.AdvancedOptions" xml:space="preserve">고급 옵션</x:String>
   <x:String x:Key="Text.Histories.Header.Author" xml:space="preserve">작성자</x:String>
   <x:String x:Key="Text.Histories.Header.AuthorTime" xml:space="preserve">작성 시간</x:String>
   <x:String x:Key="Text.Histories.Header.CommitTime" xml:space="preserve">커밋 시간</x:String>
@@ -486,6 +538,7 @@
   <x:String x:Key="Text.Histories.HighlightsInGraph.CurrentBranchOnly" xml:space="preserve">현재 브랜치만</x:String>
   <x:String x:Key="Text.Histories.HighlightsInGraph.CurrentBranchAndSelectedCommits" xml:space="preserve">현재 브랜치와 선택한 커밋</x:String>
   <x:String x:Key="Text.Histories.HighlightsInGraph.SelectedCommitsOnly" xml:space="preserve">선택한 커밋만</x:String>
+  <x:String x:Key="Text.Histories.HighlightsInGraph.SelectedCommitsOnlyFirstParent" xml:space="preserve">선택한 커밋(첫 번째 부모만)</x:String>
   <x:String x:Key="Text.Histories.Selected" xml:space="preserve">{0}개 커밋 선택됨</x:String>
   <x:String x:Key="Text.Histories.ShowColumns" xml:space="preserve">표시할 역</x:String>
   <x:String x:Key="Text.Histories.Tips" xml:space="preserve">'Ctrl' 또는 'Shift' 키를 누른 채로 여러 커밋을 선택하세요.</x:String>
@@ -525,7 +578,10 @@
   <x:String x:Key="Text.Hotkeys.Repo.Push" xml:space="preserve">푸시 (바로 시작)</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.PushWithOptions" xml:space="preserve">푸시 (옵션 창 열기)</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.Refresh" xml:space="preserve">이 저장소 강제 새로고침</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ToggleCommitDetailPanel" xml:space="preserve">커밋 상세 패널 펼치기/접기</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ToggleSearchCommits" xml:space="preserve">커밋 검색 패널 열기/닫기</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewChanges" xml:space="preserve">'변경 사항'으로 전환</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ViewDashboard" xml:space="preserve">'대시보드'로 전환</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewStashes" xml:space="preserve">'스태시'로 전환</x:String>
   <x:String x:Key="Text.Hunk.Discard" xml:space="preserve">폐기</x:String>
   <x:String x:Key="Text.Hunk.Stage" xml:space="preserve">스테이지</x:String>
@@ -534,6 +590,7 @@
   <x:String x:Key="Text.Init.CommandTip" xml:space="preserve">이 경로에서 `git init` 명령을 실행하시겠습니까?</x:String>
   <x:String x:Key="Text.Init.ErrorMessageTip" xml:space="preserve">저장소를 열지 못했습니다. 원인:  </x:String>
   <x:String x:Key="Text.Init.Path" xml:space="preserve">경로:</x:String>
+  <x:String x:Key="Text.InProgress.Am" xml:space="preserve">패치 적용 진행 중</x:String>
   <x:String x:Key="Text.InProgress.CherryPick" xml:space="preserve">체리픽 진행 중.</x:String>
   <x:String x:Key="Text.InProgress.CherryPick.Head" xml:space="preserve">커밋 처리 중</x:String>
   <x:String x:Key="Text.InProgress.Merge" xml:space="preserve">병합 진행 중.</x:String>
@@ -553,6 +610,7 @@
   <x:String x:Key="Text.Launcher.Commands" xml:space="preserve">명령</x:String>
   <x:String x:Key="Text.Launcher.Error" xml:space="preserve">오류</x:String>
   <x:String x:Key="Text.Launcher.Info" xml:space="preserve">알림</x:String>
+  <x:String x:Key="Text.Launcher.NewVersion" xml:space="preserve">새 버전 사용 가능</x:String>
   <x:String x:Key="Text.Launcher.OpenRepository" xml:space="preserve">저장소 열기</x:String>
   <x:String x:Key="Text.Launcher.Pages" xml:space="preserve">탭</x:String>
   <x:String x:Key="Text.Launcher.Workspaces" xml:space="preserve">작업 공간</x:String>
@@ -596,6 +654,8 @@
   <x:String x:Key="Text.Open" xml:space="preserve">열기</x:String>
   <x:String x:Key="Text.Open.SystemDefaultEditor" xml:space="preserve">시스템 기본 편집기</x:String>
   <x:String x:Key="Text.OpenAppDataDir" xml:space="preserve">데이터 저장 디렉터리 열기</x:String>
+  <x:String x:Key="Text.OpenAppDataDir.Cache" xml:space="preserve">캐시</x:String>
+  <x:String x:Key="Text.OpenAppDataDir.Config" xml:space="preserve">설정</x:String>
   <x:String x:Key="Text.OpenFile" xml:space="preserve">파일 열기</x:String>
   <x:String x:Key="Text.OpenInExternalMergeTool" xml:space="preserve">병합 도구에서 열기</x:String>
   <x:String x:Key="Text.OpenLocalRepository" xml:space="preserve">로컬 저장소 열기</x:String>
@@ -627,9 +687,11 @@
   <x:String x:Key="Text.Preferences.AI" xml:space="preserve">AI</x:String>
   <x:String x:Key="Text.Preferences.AI.AdditionalPrompt" xml:space="preserve">추가 프롬프트(`-`로 요구 사항 나열)</x:String>
   <x:String x:Key="Text.Preferences.AI.ApiKey" xml:space="preserve">API 키</x:String>
+  <x:String x:Key="Text.Preferences.AI.ExtraHeaders" xml:space="preserve">추가 헤더(한 줄에 `Name: Value` 하나씩)</x:String>
   <x:String x:Key="Text.Preferences.AI.Model" xml:space="preserve">모델</x:String>
   <x:String x:Key="Text.Preferences.AI.Model.AutoFetchAvailableModels" xml:space="preserve">사용 가능한 모델 ID 자동 가져오기</x:String>
   <x:String x:Key="Text.Preferences.AI.Name" xml:space="preserve">이름</x:String>
+  <x:String x:Key="Text.Preferences.AI.ReasoningEffortLevel" xml:space="preserve">추론 강도</x:String>
   <x:String x:Key="Text.Preferences.AI.Server" xml:space="preserve">서버</x:String>
   <x:String x:Key="Text.Preferences.Appearance" xml:space="preserve">모양</x:String>
   <x:String x:Key="Text.Preferences.Appearance.DefaultFont" xml:space="preserve">기본 글꼴</x:String>
@@ -653,6 +715,7 @@
   <x:String x:Key="Text.Preferences.DiffMerge.Type" xml:space="preserve">도구</x:String>
   <x:String x:Key="Text.Preferences.General" xml:space="preserve">일반</x:String>
   <x:String x:Key="Text.Preferences.General.Check4UpdatesOnStartup" xml:space="preserve">시작 시 업데이트 확인</x:String>
+  <x:String x:Key="Text.Preferences.General.CheckRepositoryStatusOnWelcome" xml:space="preserve">시작 페이지를 열 때 저장소 상태 확인</x:String>
   <x:String x:Key="Text.Preferences.General.DateFormat" xml:space="preserve">날짜 형식</x:String>
   <x:String x:Key="Text.Preferences.General.EnableCompactFolders" xml:space="preserve">변경 사항 트리에서 폴더 압축 활성화</x:String>
   <x:String x:Key="Text.Preferences.General.Locale" xml:space="preserve">언어</x:String>
@@ -691,6 +754,7 @@
   <x:String x:Key="Text.Preferences.Integration" xml:space="preserve">연동</x:String>
   <x:String x:Key="Text.Preferences.Shell" xml:space="preserve">셸/터미널</x:String>
   <x:String x:Key="Text.Preferences.Shell.Args" xml:space="preserve">인수</x:String>
+  <x:String x:Key="Text.Preferences.Shell.Args.ToolTip" xml:space="preserve">'.'은 작업 디렉터리를, '$FOLDER_NAME'은 그 폴더 이름만을 나타냅니다.</x:String>
   <x:String x:Key="Text.Preferences.Shell.Path" xml:space="preserve">경로</x:String>
   <x:String x:Key="Text.Preferences.Shell.Type" xml:space="preserve">셸/터미널</x:String>
   <x:String x:Key="Text.PruneRemote" xml:space="preserve">원격 정리</x:String>
@@ -736,6 +800,7 @@
   <x:String x:Key="Text.Remote.EditTitle" xml:space="preserve">원격 편집</x:String>
   <x:String x:Key="Text.Remote.Name" xml:space="preserve">이름:</x:String>
   <x:String x:Key="Text.Remote.Name.Placeholder" xml:space="preserve">원격 이름</x:String>
+  <x:String x:Key="Text.Remote.ResetPushURL" xml:space="preserve">푸시 URL을 이 저장소 URL로 재설정</x:String>
   <x:String x:Key="Text.Remote.URL" xml:space="preserve">저장소 URL:</x:String>
   <x:String x:Key="Text.Remote.URL.Placeholder" xml:space="preserve">원격 git 저장소 URL</x:String>
   <x:String x:Key="Text.RemoteCM.CopyURL" xml:space="preserve">URL 복사</x:String>
@@ -746,6 +811,7 @@
   <x:String x:Key="Text.RemoteCM.Fetch" xml:space="preserve">Fetch</x:String>
   <x:String x:Key="Text.RemoteCM.OpenInBrowser" xml:space="preserve">브라우저에서 열기</x:String>
   <x:String x:Key="Text.RemoteCM.Prune" xml:space="preserve">정리</x:String>
+  <x:String x:Key="Text.RemoteCM.SetPushURL" xml:space="preserve">푸시 URL 설정...</x:String>
   <x:String x:Key="Text.RemoveWorktree" xml:space="preserve">워크트리 제거 확인</x:String>
   <x:String x:Key="Text.RemoveWorktree.Force" xml:space="preserve">`--force` 옵션 활성화</x:String>
   <x:String x:Key="Text.RemoveWorktree.Target" xml:space="preserve">대상:</x:String>
@@ -770,9 +836,12 @@
   <x:String x:Key="Text.Repository.Explore" xml:space="preserve">파일 탐색기에서 열기</x:String>
   <x:String x:Key="Text.Repository.Filter" xml:space="preserve">브랜치/태그/서브모듈 검색</x:String>
   <x:String x:Key="Text.Repository.FilterCommits" xml:space="preserve">그래프에 표시 여부</x:String>
+  <x:String x:Key="Text.Repository.FilterCommits.Collapse" xml:space="preserve">필터 접기</x:String>
   <x:String x:Key="Text.Repository.FilterCommits.Default" xml:space="preserve">설정 안 함</x:String>
   <x:String x:Key="Text.Repository.FilterCommits.Exclude" xml:space="preserve">커밋 그래프에서 숨기기</x:String>
+  <x:String x:Key="Text.Repository.FilterCommits.Expand" xml:space="preserve">필터 펼치기</x:String>
   <x:String x:Key="Text.Repository.FilterCommits.Include" xml:space="preserve">커밋 그래프에서 필터링</x:String>
+  <x:String x:Key="Text.Repository.FilterCommits.Summary" xml:space="preserve">개 필터 사용 중</x:String>
   <x:String x:Key="Text.Repository.FocusOnCurrentBranch" xml:space="preserve">현재 브랜치에 집중
 
 켜면 모든 히스토리 필터가 해제되고,
@@ -794,16 +863,20 @@
   <x:String x:Key="Text.Repository.OpenAsFolder" xml:space="preserve">폴더로 열기</x:String>
   <x:String x:Key="Text.Repository.OpenIn" xml:space="preserve">{0}에서 열기</x:String>
   <x:String x:Key="Text.Repository.OpenWithExternalTools" xml:space="preserve">외부 도구에서 열기</x:String>
+  <x:String x:Key="Text.Repository.PinnedBranches" xml:space="preserve">고정된 브랜치</x:String>
   <x:String x:Key="Text.Repository.Remotes" xml:space="preserve">원격</x:String>
   <x:String x:Key="Text.Repository.Remotes.Add" xml:space="preserve">원격 추가</x:String>
   <x:String x:Key="Text.Repository.Resolve" xml:space="preserve">해결</x:String>
   <x:String x:Key="Text.Repository.Search" xml:space="preserve">커밋 검색</x:String>
+  <x:String x:Key="Text.Repository.Search.Back" xml:space="preserve">브랜치로 돌아가기</x:String>
   <x:String x:Key="Text.Repository.Search.ByAuthor" xml:space="preserve">작성자</x:String>
   <x:String x:Key="Text.Repository.Search.ByContent" xml:space="preserve">내용</x:String>
   <x:String x:Key="Text.Repository.Search.ByMessage" xml:space="preserve">메시지</x:String>
   <x:String x:Key="Text.Repository.Search.ByPath" xml:space="preserve">경로</x:String>
   <x:String x:Key="Text.Repository.Search.BySHA" xml:space="preserve">SHA</x:String>
   <x:String x:Key="Text.Repository.Search.InCurrentBranch" xml:space="preserve">현재 브랜치</x:String>
+  <x:String x:Key="Text.Repository.Search.Method" xml:space="preserve">검색 기준</x:String>
+  <x:String x:Key="Text.Repository.Search.ToolTip" xml:space="preserve">커밋 검색</x:String>
   <x:String x:Key="Text.Repository.ShowDecoratedCommitsOnly" xml:space="preserve">장식된(Decorated) 커밋만</x:String>
   <x:String x:Key="Text.Repository.ShowFirstParentOnly" xml:space="preserve">첫 번째 부모만</x:String>
   <x:String x:Key="Text.Repository.ShowFlags" xml:space="preserve">플래그 표시</x:String>
@@ -856,6 +929,10 @@
   <x:String x:Key="Text.SelfUpdate.ReleaseDate" xml:space="preserve">새 버전 릴리스 날짜:</x:String>
   <x:String x:Key="Text.SelfUpdate.Title" xml:space="preserve">소프트웨어 업데이트</x:String>
   <x:String x:Key="Text.SelfUpdate.UpToDate" xml:space="preserve">현재 사용 가능한 업데이트가 없습니다.</x:String>
+  <x:String x:Key="Text.SetPushUrl" xml:space="preserve">원격 푸시 URL 설정</x:String>
+  <x:String x:Key="Text.SetPushUrl.PushURL" xml:space="preserve">푸시 URL:</x:String>
+  <x:String x:Key="Text.SetPushUrl.Remote" xml:space="preserve">원격:</x:String>
+  <x:String x:Key="Text.SetPushUrl.URL" xml:space="preserve">URL:</x:String>
   <x:String x:Key="Text.SetSubmoduleBranch" xml:space="preserve">서브모듈 브랜치 설정</x:String>
   <x:String x:Key="Text.SetSubmoduleBranch.Submodule" xml:space="preserve">서브모듈:</x:String>
   <x:String x:Key="Text.SetSubmoduleBranch.Current" xml:space="preserve">현재:</x:String>
@@ -869,6 +946,22 @@
   <x:String x:Key="Text.SHALinkCM.NavigateTo" xml:space="preserve">이동</x:String>
   <x:String x:Key="Text.SSHKey" xml:space="preserve">SSH 개인 키:</x:String>
   <x:String x:Key="Text.SSHKey.Placeholder" xml:space="preserve">개인 SSH 키 저장 경로</x:String>
+  <x:String x:Key="Text.SSHKeyHelper" xml:space="preserve">SSH 키 도우미 열기</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.ConfirmDeletion" xml:space="preserve">다음 키를 정말 삭제하시겠습니까?</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Fingerprint" xml:space="preserve">지문</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator" xml:space="preserve">SSH 키 생성</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator.ConfirmPassphrase" xml:space="preserve">암호 확인:</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator.Email" xml:space="preserve">이메일:</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator.Email.Placeholder" xml:space="preserve">필수.</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator.Name" xml:space="preserve">키 이름:</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator.Name.Placeholder" xml:space="preserve">필수. 예: id_github</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator.Passphrase" xml:space="preserve">암호:</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator.Start" xml:space="preserve">생성</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator.Type" xml:space="preserve">유형:</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Generator.UsePassphrase" xml:space="preserve">개인 키에 암호 사용</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Path" xml:space="preserve">경로</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.PublicKey" xml:space="preserve">공개 키</x:String>
+  <x:String x:Key="Text.SSHKeyHelper.Title" xml:space="preserve">SSH 키 도우미</x:String>
   <x:String x:Key="Text.Start" xml:space="preserve">시작</x:String>
   <x:String x:Key="Text.Stash" xml:space="preserve">스태시</x:String>
   <x:String x:Key="Text.Stash.IncludeUntracked" xml:space="preserve">추적하지 않는 파일 포함</x:String>
@@ -890,9 +983,15 @@
   <x:String x:Key="Text.Stashes.Changes" xml:space="preserve">변경 사항</x:String>
   <x:String x:Key="Text.Stashes.Stashes" xml:space="preserve">스태시</x:String>
   <x:String x:Key="Text.Statistics" xml:space="preserve">통계</x:String>
+  <x:String x:Key="Text.Statistics.Commits" xml:space="preserve">커밋</x:String>
   <x:String x:Key="Text.Statistics.Overview" xml:space="preserve">개요</x:String>
   <x:String x:Key="Text.Statistics.ThisMonth" xml:space="preserve">이번 달</x:String>
   <x:String x:Key="Text.Statistics.ThisWeek" xml:space="preserve">이번 주</x:String>
+  <x:String x:Key="Text.Statistics.Tips" xml:space="preserve">SourceGit은 대상 브랜치 기준으로 최대 200,000개의 커밋만 가져와 분석합니다.</x:String>
+  <x:String x:Key="Text.Statistics.TopAuthors" xml:space="preserve">상위 작성자</x:String>
+  <x:String x:Key="Text.Statistics.TopAuthors.Count" xml:space="preserve">커밋</x:String>
+  <x:String x:Key="Text.Statistics.TopAuthors.Percentage" xml:space="preserve">비율</x:String>
+  <x:String x:Key="Text.Statistics.TopAuthors.Tip" xml:space="preserve">커밋 비율이 1% 미만인 작성자는 '기타'로 묶입니다.</x:String>
   <x:String x:Key="Text.Statistics.TotalAuthors" xml:space="preserve">작성자: </x:String>
   <x:String x:Key="Text.Statistics.TotalCommits" xml:space="preserve">커밋: </x:String>
   <x:String x:Key="Text.Submodule" xml:space="preserve">서브모듈</x:String>
@@ -922,6 +1021,7 @@
   <x:String x:Key="Text.Sure" xml:space="preserve">확인</x:String>
   <x:String x:Key="Text.Tag.Tagger" xml:space="preserve">태그 생성자</x:String>
   <x:String x:Key="Text.Tag.Time" xml:space="preserve">시간</x:String>
+  <x:String x:Key="Text.TagCM.Checkout" xml:space="preserve">태그 체크아웃...</x:String>
   <x:String x:Key="Text.TagCM.CompareTwo" xml:space="preserve">태그 2개 비교</x:String>
   <x:String x:Key="Text.TagCM.CompareWith" xml:space="preserve">다음과 비교...</x:String>
   <x:String x:Key="Text.TagCM.CompareWithHead" xml:space="preserve">HEAD와 비교</x:String>
@@ -932,11 +1032,19 @@
   <x:String x:Key="Text.TagCM.CustomAction" xml:space="preserve">사용자 지정 작업</x:String>
   <x:String x:Key="Text.TagCM.Delete" xml:space="preserve">${0}$ 삭제...</x:String>
   <x:String x:Key="Text.TagCM.DeleteMultiple" xml:space="preserve">선택한 {0}개의 태그 삭제...</x:String>
+  <x:String x:Key="Text.TagCM.Merge" xml:space="preserve">${0}$을(를) ${1}$(으)로 병합...</x:String>
   <x:String x:Key="Text.TagCM.Push" xml:space="preserve">${0}$ 푸시...</x:String>
+  <x:String x:Key="Text.Terminate" xml:space="preserve">중지</x:String>
+  <x:String x:Key="Text.TrustRepository" xml:space="preserve">신뢰할 수 없는 저장소</x:String>
+  <x:String x:Key="Text.TrustRepository.CommandTip" xml:space="preserve">`git config --global --add safe.directory {0}` 명령을 실행해 이 경로를 신뢰하시겠습니까?</x:String>
+  <x:String x:Key="Text.TrustRepository.Description" xml:space="preserve">Git이 이 저장소에 대한 접근을 거부했습니다:  </x:String>
+  <x:String x:Key="Text.TrustRepository.Path" xml:space="preserve">경로:</x:String>
+  <x:String x:Key="Text.TrustRepository.ScanSkipped" xml:space="preserve">Git이 신뢰하지 않아 저장소 {0}개를 건너뛰었습니다. 직접 열어서 신뢰 여부를 확인하세요.</x:String>
   <x:String x:Key="Text.UpdateSubmodules" xml:space="preserve">서브모듈 업데이트</x:String>
   <x:String x:Key="Text.UpdateSubmodules.All" xml:space="preserve">모든 서브모듈</x:String>
   <x:String x:Key="Text.UpdateSubmodules.Init" xml:space="preserve">필요시 초기화</x:String>
   <x:String x:Key="Text.UpdateSubmodules.Target" xml:space="preserve">서브모듈:</x:String>
+  <x:String x:Key="Text.UpdateSubmodules.Recursive" xml:space="preserve">중첩된 서브모듈 업데이트</x:String>
   <x:String x:Key="Text.UpdateSubmodules.UpdateToRemoteTrackingBranch" xml:space="preserve">서브모듈의 원격 추적 브랜치로 업데이트</x:String>
   <x:String x:Key="Text.URL" xml:space="preserve">URL:</x:String>
   <x:String x:Key="Text.ViewLogs" xml:space="preserve">로그</x:String>
@@ -955,18 +1063,22 @@
   <x:String x:Key="Text.Welcome.OpenAllInNode" xml:space="preserve">모든 저장소 열기</x:String>
   <x:String x:Key="Text.Welcome.OpenOrInit" xml:space="preserve">저장소 열기</x:String>
   <x:String x:Key="Text.Welcome.OpenTerminal" xml:space="preserve">터미널 열기</x:String>
+  <x:String x:Key="Text.Welcome.RefreshStatus" xml:space="preserve">상태 새로 고침</x:String>
   <x:String x:Key="Text.Welcome.ScanDefaultCloneDir" xml:space="preserve">기본 복제 디렉터리의 저장소 다시 스캔</x:String>
   <x:String x:Key="Text.Welcome.Search" xml:space="preserve">저장소 검색...</x:String>
+  <x:String x:Key="Text.Welcome.ToggleStatusCheck" xml:space="preserve">시작 페이지를 열 때 저장소 상태 확인</x:String>
   <x:String x:Key="Text.WorkingCopy" xml:space="preserve">로컬 변경 사항</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore" xml:space="preserve">Git 무시</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore.Extension" xml:space="preserve">모든 *{0} 파일 무시</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore.ExtensionInSameFolder" xml:space="preserve">같은 폴더의 *{0} 파일 무시</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore.InFolder" xml:space="preserve">이 폴더의 추적하지 않는 파일 무시</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore.SingleFile" xml:space="preserve">이 파일만 무시</x:String>
+  <x:String x:Key="Text.WorkingCopy.AddToGitIgnore.UntrackedInSameFolder" xml:space="preserve">같은 폴더의 추적하지 않는 파일 모두 무시</x:String>
   <x:String x:Key="Text.WorkingCopy.Amend" xml:space="preserve">수정</x:String>
   <x:String x:Key="Text.WorkingCopy.CanStageTip" xml:space="preserve">이제 이 파일을 스테이징할 수 있습니다.</x:String>
   <x:String x:Key="Text.WorkingCopy.ClearCommitHistories" xml:space="preserve">히스토리 지우기</x:String>
   <x:String x:Key="Text.WorkingCopy.ClearCommitHistories.Confirm" xml:space="preserve">모든 커밋 메시지 히스토리를 지우시겠습니까? 이 작업은 되돌릴 수 없습니다.</x:String>
+  <x:String x:Key="Text.WorkingCopy.CollapseSidebar" xml:space="preserve">사이드바 숨기기</x:String>
   <x:String x:Key="Text.WorkingCopy.Commit" xml:space="preserve">커밋</x:String>
   <x:String x:Key="Text.WorkingCopy.CommitAndPush" xml:space="preserve">커밋 &amp; 푸시</x:String>
   <x:String x:Key="Text.WorkingCopy.CommitMessageHelper" xml:space="preserve">템플릿/히스토리</x:String>
@@ -982,9 +1094,14 @@
   <x:String x:Key="Text.WorkingCopy.Conflicts.Resolved" xml:space="preserve">파일 충돌 해결됨</x:String>
   <x:String x:Key="Text.WorkingCopy.Conflicts.UseMine" xml:space="preserve">내 것 사용</x:String>
   <x:String x:Key="Text.WorkingCopy.Conflicts.UseTheirs" xml:space="preserve">상대방 것 사용</x:String>
+  <x:String x:Key="Text.WorkingCopy.DiscardAll" xml:space="preserve">모두 폐기</x:String>
+  <x:String x:Key="Text.WorkingCopy.ExpandSidebar" xml:space="preserve">사이드바 표시</x:String>
+  <x:String x:Key="Text.WorkingCopy.FilterChanges" xml:space="preserve">변경 사항 필터...</x:String>
   <x:String x:Key="Text.WorkingCopy.IncludeUntracked" xml:space="preserve">추적하지 않는 파일 포함</x:String>
+  <x:String x:Key="Text.WorkingCopy.IssueLinks" xml:space="preserve">이슈 링크</x:String>
   <x:String x:Key="Text.WorkingCopy.NoCommitHistories" xml:space="preserve">최근 입력한 메시지 없음</x:String>
   <x:String x:Key="Text.WorkingCopy.NoCommitTemplates" xml:space="preserve">커밋 템플릿 없음</x:String>
+  <x:String x:Key="Text.WorkingCopy.NoIssueLinksFound" xml:space="preserve">커밋 메시지에서 이슈 링크를 찾지 못했습니다</x:String>
   <x:String x:Key="Text.WorkingCopy.NoVerify" xml:space="preserve">검증 안 함</x:String>
   <x:String x:Key="Text.WorkingCopy.ResetAuthor" xml:space="preserve">작성자 리셋</x:String>
   <x:String x:Key="Text.WorkingCopy.SignOff" xml:space="preserve">서명(SignOff)</x:String>
